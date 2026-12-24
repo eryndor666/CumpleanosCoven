@@ -1,16 +1,23 @@
 const COOKIE = "coven_session";
 const encoder = new TextEncoder();
 
+function normalizeSecret(value) {
+  let result = String(value || "").trim();
+  if (result.length >= 2 && ((result[0] === '"' && result.at(-1) === '"') || (result[0] === "'" && result.at(-1) === "'"))) {
+    result = result.slice(1, -1).trim();
+  }
+  return result;
+}
 function b64u(bytes) {
   return btoa(String.fromCharCode(...new Uint8Array(bytes)))
-    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+    .replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
 }
 async function sign(value, secret) {
   const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return b64u(await crypto.subtle.sign("HMAC", key, encoder.encode(value)));
 }
-async function makeSession(secret) {
-  const payload = b64u(encoder.encode(JSON.stringify({ role: "visitor", exp: Date.now() + 12 * 60 * 60 * 1000 })));
+async function makeSession(secret, role = "visitor") {
+  const payload = b64u(encoder.encode(JSON.stringify({ role, exp: Date.now() + 12 * 60 * 60 * 1000 })));
   return payload + "." + await sign(payload, secret);
 }
 async function validSession(request, secret) {
@@ -40,19 +47,54 @@ function page(message = "") {
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
-  if (url.pathname === "/__auth/login" && request.method === "POST") {
-    if (!env.ACCESS_CODE || !env.SESSION_SECRET) return new Response("Falta configurar ACCESS_CODE y SESSION_SECRET en Cloudflare Pages.", { status: 503 });
+  const isFormLogin = url.pathname === "/__auth/login" && request.method === "POST";
+  const isApiLogin = url.pathname === "/api/login" && request.method === "POST";
+  if (isFormLogin || isApiLogin) {
+    const accessCode = normalizeSecret(env.ACCESS_CODE);
+    const adminCode = normalizeSecret(env.ADMIN_CODE);
+    const sessionSecret = normalizeSecret(env.SESSION_SECRET);
+    if (!accessCode || !sessionSecret) {
+      const message = "Falta configurar ACCESS_CODE y SESSION_SECRET en Cloudflare Pages.";
+      return isApiLogin ? Response.json({ error: message }, { status: 503 }) : new Response(message, { status: 503 });
+    }
     const origin = request.headers.get("Origin");
     if (origin && origin !== url.origin) return new Response("Origen no permitido.", { status: 403 });
-    const form = await request.formData();
-    const supplied = String(form.get("code") || "");
-    const [a, b] = await Promise.all([crypto.subtle.digest("SHA-256", encoder.encode(supplied)), crypto.subtle.digest("SHA-256", encoder.encode(env.ACCESS_CODE))]);
-    const aa = new Uint8Array(a), bb = new Uint8Array(b);
-    let diff = 0; for (let i = 0; i < aa.length; i++) diff |= aa[i] ^ bb[i];
-    if (!supplied || diff !== 0) return page("El código no es correcto. Inténtalo de nuevo.");
-    const token = await makeSession(env.SESSION_SECRET);
-    return new Response(null, { status: 303, headers: { "location": "/", "set-cookie": COOKIE + "=" + token + "; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=43200", "cache-control": "no-store" } });
+    let supplied = "";
+    try {
+      if (isApiLogin || (request.headers.get("content-type") || "").includes("application/json")) {
+        const body = await request.json();
+        supplied = String(body.code || "");
+      } else {
+        const form = await request.formData();
+        supplied = String(form.get("code") || "");
+      }
+    } catch {
+      supplied = "";
+    }
+    supplied = supplied.trim();
+    const matches = async candidate => {
+      if (!candidate) return false;
+      const [a, b] = await Promise.all([
+        crypto.subtle.digest("SHA-256", encoder.encode(supplied)),
+        crypto.subtle.digest("SHA-256", encoder.encode(candidate))
+      ]);
+      const aa = new Uint8Array(a), bb = new Uint8Array(b);
+      let diff = 0;
+      for (let i = 0; i < aa.length; i++) diff |= aa[i] ^ bb[i];
+      return diff === 0;
+    };
+    const role = await matches(adminCode) ? "admin" : (await matches(accessCode) ? "visitor" : null);
+    if (!role) {
+      const message = "El código no es correcto. Inténtalo de nuevo.";
+      return isApiLogin ? Response.json({ error: message }, { status: 401, headers: { "cache-control": "no-store" } }) : page(message);
+    }
+    const token = await makeSession(sessionSecret, role);
+    const cookie = COOKIE + "=" + token + "; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=43200";
+    if (isApiLogin) {
+      return Response.json({ ok: true, admin: role === "admin" }, { headers: { "set-cookie": cookie, "cache-control": "no-store" } });
+    }
+    return new Response(null, { status: 303, headers: { "location": "/", "set-cookie": cookie, "cache-control": "no-store" } });
   }
-  if (await validSession(request, env.SESSION_SECRET)) return next();
+  if (await validSession(request, normalizeSecret(env.SESSION_SECRET))) return next();
   return page();
 }
