@@ -127,12 +127,12 @@
         <div class="form-buttons"><button class="primary-btn" type="submit">Guardar nacimiento</button><button id="cancelEdit" class="quiet-btn" type="button" hidden>Cancelar edición</button></div>
         <p id="adminMessage" class="form-error" role="status"></p>
       </form>
-      <div class="import-box"><h3>Importar cumpleaños</h3><p>Sube un archivo JSON con los registros revisados. No se muestran años de nacimiento.</p><input id="importFile" type="file" accept=".json,application/json"><button id="importBtn" class="quiet-btn" type="button">Importar archivo</button><a href="/plantilla-cumpleanos.json" download>Descargar plantilla JSON</a></div>
+      <div class="import-box"><h3>Importar cumpleaños</h3><p>Sube directamente tu archivo de Excel (.xlsx o .xls). También puedes usar CSV o JSON. Se leerá la primera hoja con datos y se conservarán los cumpleaños que ya existen.</p><input id="importFile" type="file" accept=".xlsx,.xls,.xlsm,.csv,.json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,application/json"><button id="importBtn" class="quiet-btn" type="button">Importar archivo</button><small>Columnas reconocidas: Nombre, Día y Mes; o Nombre y Fecha de nacimiento. Si no indicas visibilidad, se mostrará a todo el círculo.</small></div>
       <div class="admin-list-head"><h3>Registros</h3><span id="adminCount">0</span></div>
       <div id="adminBirthdayList" class="admin-birthday-list"></div>
       <div class="admin-foot">Los registros privados solo son visibles desde este panel.</div>
     </aside>
   </div>
-  <script src="/app.js" defer></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>\n  <script src="/app.js" defer></script>
 </body>
 </html>
