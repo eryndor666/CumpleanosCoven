@@ -98,14 +98,19 @@ export default {
       if(url.pathname==="/api/import"&&req.method==="POST"){
         const body=await req.json().catch(()=>({})),list=body.birthdays;
         if(!Array.isArray(list)||list.length>500||!list.every(b=>validBirthday(b,false)))return json({error:"Archivo inválido. Revisa los campos y vuelve a importar."},400);
-        const normalized=list.map(b=>normalize({...b,id:asUuid(b.id)}));
-        if(new Set(normalized.map(b=>b.id)).size!==normalized.length)return json({error:"Hay identificadores repetidos."},400);
+        const existing=await readAll(env);
+        const key=b=>String(b.name||"").trim().toLocaleLowerCase("es")+"|"+b.day+"|"+b.month;
+        const existingByKey=new Map(existing.map(b=>[key(b),b]));
+        const normalized=list.map(b=>{const prior=existingByKey.get(key(b));return normalize({...b,id:prior?.id||asUuid(b.id)});});
+        if(new Set(normalized.map(b=>key(b))).size!==normalized.length)return json({error:"El archivo contiene cumpleaños duplicados (mismo nombre, día y mes)."},400);
         if(supabaseReady(env)){
           if(normalized.length)await dbRequest(env,"POST","on_conflict=id",normalized,"resolution=merge-duplicates,return=minimal");
         } else {
-          await env.BIRTHDAYS.put("all",JSON.stringify(normalized));
+          const byId=new Map(existing.map(b=>[b.id,b]));
+          for(const b of normalized)byId.set(b.id,b);
+          await env.BIRTHDAYS.put("all",JSON.stringify([...byId.values()]));
         }
-        return json({ok:true,count:normalized.length,mode:supabaseReady(env)?"upsert":"replace"});
+        return json({ok:true,count:normalized.length,mode:"merge"});
       }
       if(url.pathname==="/api/birthdays"&&req.method==="POST"){
         const b=await req.json().catch(()=>({}));
