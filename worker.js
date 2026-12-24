@@ -33,7 +33,7 @@ function validBirthday(b, requireId=true) {
   if(b.photo && (typeof b.photo!=="string"||b.photo.length>2000||!/^https:\/\//i.test(b.photo)))return false;
   return true;
 }
-function normalize(b) { return {...b, privacy:b.privacy==="public"?"public":"admin"}; }
+function normalize(b) { return {id:b.id,name:b.name.trim(),day:b.day,month:b.month,privacy:b.privacy==="public"?"public":"admin",photo:typeof b.photo==="string"&&b.photo.trim()?b.photo.trim():null}; }
 function supabaseReady(env) { return typeof env.SUPABASE_URL==="string" && /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(env.SUPABASE_URL) && typeof env.SUPABASE_SECRET_KEY==="string" && env.SUPABASE_SECRET_KEY.startsWith("sb_secret_"); }
 function supabaseEndpoint(env, query="") { return env.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/coven_birthdays"+(query?"?"+query:""); }
 async function dbRequest(env, method, query="", body, prefer) {
