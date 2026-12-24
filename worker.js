@@ -11,7 +11,7 @@ function validBirthday(b){return b&&typeof b.id==="string"&&b.id.length<100&&typ
 async function readAll(env){return await env.BIRTHDAYS.get("all","json")||[]}
 export default {async fetch(req,env){
  const url=new URL(req.url);if(!url.pathname.startsWith("/api/"))return env.ASSETS.fetch(req);
- if(!env.SESSION_SECRET||!env.VISITOR_CODE||!env.ADMIN_CODE)return json({error:"Falta configurar los secretos del sitio."},503);
+ if(!env.SESSION_SECRET)return json({error:"Falta configurar SESSION_SECRET en Cloudflare Pages."},503);
  if(url.pathname==="/api/login"&&req.method==="POST"){const body=await req.json().catch(()=>({}));const code=String(body.code||"");let role=null;if(code===env.ADMIN_CODE)role="admin";else if(code===env.VISITOR_CODE)role="visitor";if(!role)return json({error:"Código incorrecto"},401);const t=await token(role,env);return json({ok:true,role},200,{"set-cookie":`${COOKIE}=${t}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=43200`})}
  if(url.pathname==="/api/logout"&&req.method==="POST")return json({ok:true},200,{"set-cookie":`${COOKIE}=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0`});
  const role=await session(req,env);if(!role)return json({error:"Acceso no autorizado"},401);
