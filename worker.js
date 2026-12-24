@@ -34,7 +34,39 @@ function validBirthday(b, requireId=true) {
   return true;
 }
 function normalize(b) { return {...b, privacy:b.privacy==="public"?"public":"admin"}; }
-async function readAll(env) { return await env.BIRTHDAYS.get("all","json") || []; }
+function supabaseReady(env) { return typeof env.SUPABASE_URL==="string" && /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(env.SUPABASE_URL) && typeof env.SUPABASE_SECRET_KEY==="string" && env.SUPABASE_SECRET_KEY.startsWith("sb_secret_"); }
+function supabaseEndpoint(env, query="") { return env.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/coven_birthdays"+(query?"?"+query:""); }
+async function dbRequest(env, method, query="", body, prefer) {
+  const headers={"apikey":env.SUPABASE_SECRET_KEY,"accept":"application/json"};
+  if(body!==undefined)headers["content-type"]="application/json";
+  if(prefer)headers["prefer"]=prefer;
+  const response=await fetch(supabaseEndpoint(env,query),{method,headers,body:body===undefined?undefined:JSON.stringify(body)});
+  const raw=await response.text();
+  let data=null;try{data=raw?JSON.parse(raw):null}catch{}
+  if(!response.ok)throw new Error("Supabase respondió "+response.status);
+  return data;
+}
+async function readAll(env) {
+  if(supabaseReady(env))return await dbRequest(env,"GET","select=id,name,day,month,privacy,photo&order=month.asc,day.asc,name.asc")||[];
+  return await env.BIRTHDAYS.get("all","json") || [];
+}
+async function saveRecord(env, record) {
+  if(supabaseReady(env))return await dbRequest(env,"POST","on_conflict=id",record,"resolution=merge-duplicates,return=representation");
+  const all=await readAll(env);const i=all.findIndex(x=>x.id===record.id);
+  if(i<0)all.push(record);else all[i]=record;
+  await env.BIRTHDAYS.put("all",JSON.stringify(all));return [record];
+}
+async function updateRecord(env,id,record) {
+  if(supabaseReady(env))return await dbRequest(env,"PATCH","id=eq."+encodeURIComponent(id),record,"return=representation");
+  const all=await readAll(env),i=all.findIndex(x=>x.id===id);if(i<0)return [];
+  all[i]=record;await env.BIRTHDAYS.put("all",JSON.stringify(all));return [record];
+}
+async function deleteRecord(env,id) {
+  if(supabaseReady(env))return await dbRequest(env,"DELETE","id=eq."+encodeURIComponent(id),"","return=representation");
+  const all=await readAll(env),next=all.filter(x=>x.id!==id);if(next.length===all.length)return [];
+  await env.BIRTHDAYS.put("all",JSON.stringify(next));return [{id}];
+}
+function asUuid(value) { return typeof value==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value)?value:crypto.randomUUID(); }
 
 export default {
   async fetch(req, env) {
@@ -54,42 +86,53 @@ export default {
       const token=await makeToken("admin",env);
       return json({ok:true,admin:true},200,{"set-cookie":COOKIE+"="+token+"; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=43200"});
     }
-    if(url.pathname==="/api/session"&&req.method==="GET")return json({ok:true,admin:role==="admin"});
-    if(url.pathname==="/api/birthdays"&&req.method==="GET"){
-      const all=await readAll(env);
-      return json({birthdays:role==="admin"?all:all.filter(b=>b.privacy==="public")});
-    }
-    if(role!=="admin")return json({error:"Solo administración puede realizar esta acción"},403);
-    if(!sameOrigin(req))return json({error:"Origen no permitido"},403);
+    if(url.pathname==="/api/session"&&req.method==="GET")return json({ok:true,admin:role==="admin",database:supabaseReady(env)?"supabase":"kv"});
+    try {
+      if(url.pathname==="/api/birthdays"&&req.method==="GET"){
+        const all=await readAll(env);
+        return json({birthdays:role==="admin"?all:all.filter(b=>b.privacy==="public")});
+      }
+      if(role!=="admin")return json({error:"Solo administración puede realizar esta acción"},403);
+      if(!sameOrigin(req))return json({error:"Origen no permitido"},403);
 
-    if(url.pathname==="/api/import"&&req.method==="POST"){
-      const body=await req.json().catch(()=>({})), list=body.birthdays;
-      if(!Array.isArray(list)||list.length>500||!list.every(b=>validBirthday(b,false)))return json({error:"Archivo inválido. Revisa los campos y vuelve a importar."},400);
-      const normalized=list.map(b=>normalize({...b,id:typeof b.id==="string"&&b.id?b.id:crypto.randomUUID()}));
-      if(new Set(normalized.map(b=>b.id)).size!==normalized.length)return json({error:"Hay identificadores repetidos."},400);
-      await env.BIRTHDAYS.put("all",JSON.stringify(normalized));
-      return json({ok:true,count:normalized.length});
-    }
-    if(url.pathname==="/api/birthdays"&&req.method==="POST"){
-      const b=await req.json().catch(()=>({}));
-      if(!validBirthday({...b,id:"new"}))return json({error:"Datos de cumpleaños inválidos"},400);
-      const all=await readAll(env), record=normalize({...b,id:crypto.randomUUID()});
-      all.push(record);await env.BIRTHDAYS.put("all",JSON.stringify(all));return json({ok:true,id:record.id});
-    }
-    const match=url.pathname.match(/^\/api\/birthdays\/([^/]+)$/);
-    if(match){
-      const id=decodeURIComponent(match[1]);let all=await readAll(env);
-      if(req.method==="PUT"){
+      if(url.pathname==="/api/import"&&req.method==="POST"){
+        const body=await req.json().catch(()=>({})),list=body.birthdays;
+        if(!Array.isArray(list)||list.length>500||!list.every(b=>validBirthday(b,false)))return json({error:"Archivo inválido. Revisa los campos y vuelve a importar."},400);
+        const normalized=list.map(b=>normalize({...b,id:asUuid(b.id)}));
+        if(new Set(normalized.map(b=>b.id)).size!==normalized.length)return json({error:"Hay identificadores repetidos."},400);
+        if(supabaseReady(env)){
+          if(normalized.length)await dbRequest(env,"POST","on_conflict=id",normalized,"resolution=merge-duplicates,return=minimal");
+        } else {
+          await env.BIRTHDAYS.put("all",JSON.stringify(normalized));
+        }
+        return json({ok:true,count:normalized.length,mode:supabaseReady(env)?"upsert":"replace"});
+      }
+      if(url.pathname==="/api/birthdays"&&req.method==="POST"){
         const b=await req.json().catch(()=>({}));
-        if(!validBirthday({...b,id}))return json({error:"Datos inválidos"},400);
-        const i=all.findIndex(x=>x.id===id);if(i<0)return json({error:"No encontrado"},404);
-        all[i]=normalize({...b,id});await env.BIRTHDAYS.put("all",JSON.stringify(all));return json({ok:true});
+        if(!validBirthday({...b,id:"new"}))return json({error:"Datos de cumpleaños inválidos"},400);
+        const record=normalize({...b,id:crypto.randomUUID()});
+        await saveRecord(env,record);return json({ok:true,id:record.id});
       }
-      if(req.method==="DELETE"){
-        const next=all.filter(x=>x.id!==id);if(next.length===all.length)return json({error:"No encontrado"},404);
-        await env.BIRTHDAYS.put("all",JSON.stringify(next));return json({ok:true});
+      const match=url.pathname.match(/^\/api\/birthdays\/([^/]+)$/);
+      if(match){
+        const id=decodeURIComponent(match[1]);
+        if(req.method==="PUT"){
+          const b=await req.json().catch(()=>({}));
+          if(!validBirthday({...b,id}))return json({error:"Datos inválidos"},400);
+          const result=await updateRecord(env,id,normalize({...b,id}));
+          if(!result?.length)return json({error:"No encontrado"},404);
+          return json({ok:true});
+        }
+        if(req.method==="DELETE"){
+          const result=await deleteRecord(env,id);
+          if(!result?.length)return json({error:"No encontrado"},404);
+          return json({ok:true});
+        }
       }
+      return json({error:"Ruta no encontrada"},404);
+    } catch(error) {
+      console.error("Birthday API failure:",error?.message||"unknown");
+      return json({error:"No se pudo acceder a la base de datos. Revisa la configuración de Supabase."},502);
     }
-    return json({error:"Ruta no encontrada"},404);
   }
 };
