@@ -55,3 +55,18 @@ La fase lunar se estima mediante el ciclo sinódico medio y se calcula para el c
 ## Configuración privada en Cloudflare Pages
 
 La puerta de acceso usa `ACCESS_CODE` y `SESSION_SECRET`; el acceso administrativo usa `ADMIN_CODE`. Los tres valores se configuran como secretos tanto en Preview como en Production. Los registros se guardan en el binding KV `BIRTHDAYS` y nunca se incluyen credenciales en el repositorio.
+
+
+## Supabase como base de datos
+
+La API de cumpleaños usa Supabase cuando están configuradas las variables privadas `SUPABASE_URL` y `SUPABASE_SECRET_KEY` en Cloudflare Pages. La clave debe ser una **Secret API key** moderna (`sb_secret_...`), no la publishable key. Nunca debe guardarse en GitHub ni en el navegador.
+
+Configura ambas variables en **Settings → Variables and Secrets → Production** y también en **Preview**:
+- `SUPABASE_URL`: `https://xfskzybpopfshgcklyki.supabase.co` (texto normal).
+- `SUPABASE_SECRET_KEY`: una Secret API key de Supabase (tipo secreto).
+
+La aplicación conserva el control de acceso por código compartido y el inicio de sesión administrativo de Cloudflare. Las peticiones a Supabase se realizan exclusivamente desde Pages Functions con la clave privada en el encabezado `apikey`. La tabla `public.coven_birthdays` mantiene RLS activado y no concede acceso a `anon` ni a `authenticated`; solo el servidor con la clave secreta puede leer y modificar registros.
+
+Si las variables no están configuradas, la API conserva temporalmente el almacenamiento KV para evitar interrumpir el sitio. La sesión informa qué almacenamiento está activo (`database` en `/api/session`). Cuando Supabase esté conectado, la importación JSON hace *upsert* por identificador (agrega o actualiza registros, no elimina los que ya existan).
+
+La tabla se creó y verificó en Supabase. En la revisión inicial no había claves en KV ni filas en la tabla, por lo que no había datos que migrar.
