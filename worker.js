@@ -40,7 +40,7 @@ async function dbRequest(env, method, query="", body, prefer) {
   const headers={"apikey":env.SUPABASE_SECRET_KEY,"accept":"application/json"};
   if(body!==undefined)headers["content-type"]="application/json";
   if(prefer)headers["prefer"]=prefer;
-  const response=await fetch(supabaseEndpoint(env,query),{method,headers,body:body===undefined?undefined:JSON.stringify(body)});
+  const response=await fetch(supabaseEndpoint(env,query),{method,headers,body:body===undefined||method==="DELETE"?undefined:JSON.stringify(body)});
   const raw=await response.text();
   let data=null;try{data=raw?JSON.parse(raw):null}catch{}
   if(!response.ok)throw new Error("Supabase respondió "+response.status);
