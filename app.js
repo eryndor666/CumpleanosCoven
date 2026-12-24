@@ -41,5 +41,64 @@ function excelDateParts(value){if(value instanceof Date&&!Number.isNaN(value.get
 function parseExcelBirthdays(rows){if(!rows.length)throw Error('La hoja está vacía.');let headerAt=-1,headers=[];for(let i=0;i<Math.min(rows.length,12);i++){const h=rows[i].map(headerKey);if(h.some(x=>['nombre','nombres','nombrecompleto','name','fullname','persona','integrante','participante'].includes(x))){headerAt=i;headers=h;break}}if(headerAt<0)throw Error('No encontré una columna de nombres. Usa un encabezado como Nombre, y opcionalmente Día, Mes o Fecha de nacimiento.');const find=keys=>headers.findIndex(h=>keys.includes(h));const nameCol=find(['nombre','nombres','nombrecompleto','name','fullname','persona','integrante','participante']);const dayCol=find(['dia','diadenacimiento','day']);const monthCol=find(['mes','mesdenacimiento','month']);const dateCol=find(['fecha','fechadenacimiento','fechadenacimiento','cumpleanos','fechacumpleanos','birthday','date']);const privacyCol=find(['privacidad','visibilidad','privacy','visiblepara']);const photoCol=find(['foto','fotourl','photo','imagen','image']);if(nameCol<0)throw Error('Falta la columna Nombre.');const monthNames=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];const out=[];for(let i=headerAt+1;i<rows.length;i++){const row=rows[i]||[];const name=String(row[nameCol]??'').trim();if(!name)continue;let day=dayCol>=0?Number(row[dayCol]):NaN;let monthValue=monthCol>=0?row[monthCol]:'';let month=Number(monthValue);if(!Number.isFinite(month)||month<1||month>12){const mk=headerKey(monthValue);month=monthNames.findIndex(x=>headerKey(x)===mk)+1}if((!Number.isInteger(day)||!Number.isInteger(month))&&dateCol>=0){const p=excelDateParts(row[dateCol]);if(p){day=p.day;month=p.month}}if(!Number.isInteger(day)||day<1||day>31||!Number.isInteger(month)||month<1||month>12)throw Error('Revisa la fila '+(i+1)+': falta un día o mes válido para '+name+'.');const rawPrivacy=privacyCol>=0?headerKey(row[privacyCol]):'public';const privacy=['admin','privado','privada','soloadministracion','administracion','private'].includes(rawPrivacy)?'admin':'public';const photo=photoCol>=0?String(row[photoCol]??'').trim():'';out.push({name,day,month,privacy,...(photo.startsWith('https://')?{photo}: {})})}if(!out.length)throw Error('No encontré cumpleaños debajo de los encabezados.');return out}
 async function importJson(){const file=$('#importFile').files[0];if(!file){$('#adminMessage').textContent='Selecciona tu archivo de Excel.';return}try{let records;if(/\.json$/i.test(file.name)){const data=JSON.parse(await file.text());records=Array.isArray(data)?data:data.birthdays;if(!Array.isArray(records))throw Error('El JSON no contiene una lista de cumpleaños.')}else{if(typeof XLSX==='undefined')throw Error('No se pudo cargar el lector de Excel. Recarga la página e inténtalo de nuevo.');const workbook=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});let rows=[];for(const sheet of workbook.SheetNames){const candidate=XLSX.utils.sheet_to_json(workbook.Sheets[sheet],{header:1,raw:true,defval:''});if(candidate.slice(0,12).some(r=>r.some(c=>['nombre','nombres','nombrecompleto','name','fullname','persona','integrante','participante'].includes(headerKey(c))))){rows=candidate;break}}records=parseExcelBirthdays(rows)}if(records.length>500)throw Error('Puedes importar un máximo de 500 cumpleaños por archivo.');if(!confirm('Se encontraron '+records.length+' cumpleaños. Los registros del archivo se añadirán o actualizarán sin borrar los demás. ¿Continuar?'))return;const result=await api('/import',{method:'POST',body:JSON.stringify({birthdays:records})});await loadData();$('#importFile').value='';$('#adminMessage').textContent='Importación completada: '+result.count+' cumpleaños.'}catch(e){$('#adminMessage').textContent=e.message}}
 async function adminLogin(){const code=prompt('Código de administración:');if(!code)return;try{await api('/login',{method:'POST',body:JSON.stringify({code})});state.admin=true;$('#adminOpen').hidden=false;await loadData();showAdmin()}catch(e){alert(e.message)}}
+function excelDateParts(value){if(value instanceof Date&&!Number.isNaN(value.getTime()))return {day:value.getUTCDate(),month:value.getUTCMonth()+1};if(typeof value==='number'&&value>0){const d=XLSX.SSF.parse_date_code(value);if(d)return {day:d.d,month:d.m}}const s=String(value??'').trim();if(!s)return null;let m=s.match(/^(\d{1,2})[\/-](\d{1,2})(?:[\/-]\d{2,4})?$/);if(m)return {day:Number(m[1]),month:Number(m[2])};m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return {day:Number(m[3]),month:Number(m[2])};return null}
+function parseExcelBirthdays(rows){
+ if(!rows.length)throw Error('La hoja está vacía.');
+ const norm=rows.map(r=>(r||[]).map(headerKey));
+ const headerAt=norm.findIndex(r=>r.some(h=>h.includes('nombreomagico')||h.includes('comotegustariaquellamaramos')||['nombre','nombres','name','fullname'].includes(h)));
+ if(headerAt<0)throw Error('No reconocí los encabezados de este Excel. Comprueba que estás subiendo el archivo de respuestas del formulario del Coven.');
+ const headers=norm[headerAt],find=(fn)=>headers.findIndex(fn);
+ const magicCol=find(h=>h.includes('nombreomagico')||h.includes('nombremagico')||h==='nombre'||h==='name');
+ const preferredCol=find(h=>h.includes('comotegustariaquellamaramos')||h.includes('llamaramos')||h.includes('nombrepreferido')||h==='alias');
+ const dayCol=find(h=>h==='dia'||h==='diadenacimiento'||h==='day');
+ const monthCol=find(h=>h==='mes'||h==='mesdenacimiento'||h==='month');
+ const dateCol=find(h=>h.includes('que dia es tu cumpleanos')||h.includes('fechadenacimiento')||h==='fecha'||h==='birthday');
+ const consentCol=find(h=>h.includes('autorizas')||h.includes('compartanconlosintegrantes')||h.includes('compartir')&&h.includes('cumpleanos')||h.includes('visibilidad')||h.includes('privacidad'));
+ const photoCol=find(h=>h==='foto'||h==='fotourl'||h==='photo'||h==='imagen');
+ const monthNames=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+ const out=[];
+ for(let i=headerAt+1;i<rows.length;i++){
+  const row=rows[i]||[];
+  const preferred=preferredCol>=0?String(row[preferredCol]??'').trim():'';
+  const magic=magicCol>=0?String(row[magicCol]??'').trim():'';
+  const name=(preferred||magic).trim();
+  if(!name)continue;
+  let day=dayCol>=0?parseInt(String(row[dayCol]??'').trim(),10):NaN;
+  let monthValue=monthCol>=0?row[monthCol]:'';
+  let month=parseInt(String(monthValue??'').trim(),10);
+  if(!Number.isInteger(month)||month<1||month>12)month=monthNames.findIndex(x=>headerKey(x)===headerKey(monthValue))+1;
+  if((!Number.isInteger(day)||!Number.isInteger(month))&&dateCol>=0){const p=excelDateParts(row[dateCol]);if(p){day=p.day;month=p.month}}
+  if(!Number.isInteger(day)||day<1||day>31||!Number.isInteger(month)||month<1||month>12)throw Error('Revisa la fila '+(i+1)+': no pude leer el día y el mes del cumpleaños de '+name+'.');
+  const consent=consentCol>=0?headerKey(row[consentCol]):'';
+  const privacy=consent.includes('prefieromantener')||consent.includes('privado')||consent.includes('soloconozcanlaspersonasencargadas')?'admin':'public';
+  const photo=photoCol>=0?String(row[photoCol]??'').trim():'';
+  out.push({name,day,month,privacy,...(photo.startsWith('https://')?{photo}:{})});
+ }
+ if(!out.length)throw Error('Encontré los encabezados, pero no hay respuestas con nombres y cumpleaños debajo.');
+ const unique=new Map();
+ for(const b of out){const k=headerKey(b.name)+'|'+b.day+'|'+b.month;const prior=unique.get(k);if(!prior)unique.set(k,b);else if(b.privacy==='admin')prior.privacy='admin';}
+ return [...unique.values()];
+}
+async function importJson(){
+ const file=$('#importFile').files[0];
+ if(!file){$('#adminMessage').textContent='Selecciona el archivo Excel del Coven.';return}
+ try{
+  let records;
+  if(/\.json$/i.test(file.name)){const data=JSON.parse(await file.text());records=Array.isArray(data)?data:data.birthdays;if(!Array.isArray(records))throw Error('El JSON no contiene una lista de cumpleaños.')}
+  else{
+   if(typeof XLSX==='undefined')throw Error('No se pudo cargar el lector de Excel. Comprueba tu conexión y recarga la página.');
+   const workbook=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});
+   let rows=null;
+   for(const sheet of workbook.SheetNames){const candidate=XLSX.utils.sheet_to_json(workbook.Sheets[sheet],{header:1,raw:true,defval:''});if(candidate.some(r=>r.some(c=>headerKey(c).includes('nombreomagico')||headerKey(c).includes('comotegustariaquellamaramos')||headerKey(c)==='nombre'))){rows=candidate;break}}
+   if(!rows)throw Error('No encontré la hoja de respuestas del formulario. Verifica que seleccionaste el Excel correcto.');
+   records=parseExcelBirthdays(rows);
+  }
+  if(records.length>500)throw Error('Puedes importar un máximo de 500 cumpleaños por archivo.');
+  const preview=records.slice(0,6).map(b=>b.name+' — '+String(b.day).padStart(2,'0')+'/'+String(b.month).padStart(2,'0')).join('\n');
+  if(!confirm('El archivo contiene '+records.length+' cumpleaños.\\n\\n'+preview+(records.length>6?'\n… y '+(records.length-6)+' más.':'')+'\\n\\nLos cumpleaños se añadirán o actualizarán sin borrar los demás. ¿Continuar?'))return;
+  const result=await api('/import',{method:'POST',body:JSON.stringify({birthdays:records})});
+  await loadData();$('#importFile').value='';$('#adminMessage').textContent='Importación completada: '+result.count+' cumpleaños.';
+ }catch(e){$('#adminMessage').textContent=e.message||'No se pudo leer el archivo.'}
+}async function adminLogin(){const code=prompt('Código de administración:');if(!code)return;try{await api('/login',{method:'POST',body:JSON.stringify({code})});state.admin=true;$('#adminOpen').hidden=false;await loadData();showAdmin()}catch(e){alert(e.message)}}
 function init(){renderWheel();renderSeason();months.forEach((m,i)=>$('#personMonth').add(new Option(m,i+1)));$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();$('#loginError').textContent='';try{await login($('#accessCode').value)}catch(err){$('#loginError').textContent=err.message}});$('#adminOpen').onclick=showAdmin;$('#adminLoginBtn').onclick=adminLogin;$('#logoutBtn').onclick=async()=>{try{await api('/logout',{method:'POST'})}catch{}location.reload()};$('#birthdayForm').addEventListener('submit',saveRecord);$('#cancelEdit').onclick=resetForm;$('#importBtn').onclick=importJson;document.querySelectorAll('[data-close-modal]').forEach(x=>x.onclick=closeCard);document.querySelectorAll('[data-close-admin]').forEach(x=>x.onclick=closeAdmin);$('#socialLinks').querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#'){e.preventDefault();alert('Los enlaces oficiales se configuran en la variable SOCIAL_LINKS del archivo app.js.')}}));api('/session').then(async d=>{state.admin=!!d.admin;$('#loginScreen').hidden=true;$('#app').hidden=false;$('#adminOpen').hidden=!state.admin;await loadData()}).catch(()=>{});}
 init();
