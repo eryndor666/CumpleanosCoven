@@ -71,10 +71,9 @@ function parseExcelBirthdays(rows){
   out.push({name,day,month,privacy,...(photo.startsWith('https://')?{photo}:{})});
  }
  if(!out.length)throw Error('Encontré los encabezados, pero no hay respuestas con nombres y cumpleaños debajo.');
- const seen=new Set(),dupes=[];
- for(const b of out){const k=headerKey(b.name)+'|'+b.day+'|'+b.month;if(seen.has(k))dupes.push(b.name);seen.add(k)}
- if(dupes.length)throw Error('Hay respuestas repetidas para: '+[...new Set(dupes)].join(', ')+'. Corrige o elimina las filas repetidas en el Excel antes de importar.');
- return out;
+ const unique=new Map();
+ for(const b of out){const k=headerKey(b.name)+'|'+b.day+'|'+b.month;const prior=unique.get(k);if(!prior)unique.set(k,b);else if(b.privacy==='admin')prior.privacy='admin';}
+ return [...unique.values()];
 }
 async function importJson(){
  const file=$('#importFile').files[0];
