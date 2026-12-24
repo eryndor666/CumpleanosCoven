@@ -38,6 +38,15 @@ async function validSession(request, secret) {
     return data.exp > Date.now() && ["visitor", "admin"].includes(data.role);
   } catch { return false; }
 }
+function secureResponse(response) {
+  const headers = new Headers(response.headers);
+  headers.set("x-robots-tag", "noindex, nofollow, noarchive");
+  headers.set("cache-control", "private, no-store, no-cache, max-age=0");
+  headers.set("referrer-policy", "no-referrer");
+  headers.set("x-content-type-options", "nosniff");
+  headers.set("x-frame-options", "DENY");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
 function page(message = "") {
   const error = message ? '<p class="error" role="alert">' + message + '</p>' : "";
   return new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17121f"><meta name="robots" content="noindex,nofollow"><title>Acceso · Cumpleaños Coven</title><style>
@@ -95,6 +104,6 @@ export async function onRequest(context) {
     }
     return new Response(null, { status: 303, headers: { "location": "/", "set-cookie": cookie, "cache-control": "no-store" } });
   }
-  if (await validSession(request, normalizeSecret(env.SESSION_SECRET))) return next();
-  return page();
+  if (await validSession(request, normalizeSecret(env.SESSION_SECRET))) return secureResponse(await next());
+  return secureResponse(page());
 }
