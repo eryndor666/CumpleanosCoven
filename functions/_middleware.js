@@ -67,7 +67,16 @@ export async function onRequest(context) {
       return isApiLogin ? Response.json({ error: message }, { status: 503 }) : new Response(message, { status: 503 });
     }
     const origin = request.headers.get("Origin");
-    if (origin && origin !== url.origin) return new Response("Origen no permitido.", { status: 403 });
+    if (origin) {
+      let parsedOrigin;
+      try { parsedOrigin = new URL(origin); } catch {
+        return new Response("Origen no permitido.", { status: 403 });
+      }
+      const requestHost = (request.headers.get("host") || url.host).toLowerCase();
+      if (parsedOrigin.protocol !== "https:" || parsedOrigin.host.toLowerCase() !== requestHost) {
+        return new Response("Origen no permitido.", { status: 403 });
+      }
+    }
     let supplied = "";
     try {
       if (isApiLogin || (request.headers.get("content-type") || "").includes("application/json")) {
