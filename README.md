@@ -50,3 +50,8 @@ Los enlaces reales de Instagram, Facebook y TikTok deben configurarse en `public
 
 ## Cálculos astronómicos
 La fase lunar se estima mediante el ciclo sinódico medio y se calcula para el cumpleaños en el año actual; no representa efemérides de precisión. Los eclipses mostrados están cargados para 2026 y 2027 y deben ampliarse/actualizarse anualmente con una fuente astronómica fiable. El signo zodiacal usa los límites tropicales occidentales.
+
+
+## Configuración privada en Cloudflare Pages
+
+La puerta de acceso usa `ACCESS_CODE` y `SESSION_SECRET`; el acceso administrativo usa `ADMIN_CODE`. Los tres valores se configuran como secretos tanto en Preview como en Production. Los registros se guardan en el binding KV `BIRTHDAYS` y nunca se incluyen credenciales en el repositorio.
