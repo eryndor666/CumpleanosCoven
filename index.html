@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17121f">
+  <meta name="description" content="Un círculo privado para celebrar los nacimientos bajo la rueda del año.">
+  <title>Cumpleaños Coven · El círculo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="loginScreen" class="gate">
+    <div class="gate-card">
+      <div class="sigil">✧</div>
+      <p class="eyebrow">Círculo privado · Bogotá</p>
+      <h1>Cumpleaños <em>Coven</em></h1>
+      <p class="gate-copy">Un pequeño santuario para recordar y celebrar cada nacimiento.</p>
+      <form id="loginForm">
+        <label for="accessCode">Código de acceso</label>
+        <div class="input-wrap"><input id="accessCode" type="password" autocomplete="current-password" placeholder="Escribe el código del círculo" required><button type="submit">Entrar <span>↗</span></button></div>
+        <p id="loginError" class="form-error" role="alert"></p>
+      </form>
+      <div class="gate-foot">✦ Solo las personas invitadas pueden entrar ✦</div>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell" hidden>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio"><span class="brand-mark">☽</span><span><b>CUMPLEAÑOS COVEN</b><small>un círculo bajo las estrellas</small></span></a>
+      <nav aria-label="Navegación principal"><a href="#rueda">La rueda</a><a href="#cumpleanos">Celebraciones</a><a href="#circulo">El círculo</a></nav>
+      <div class="header-actions"><span id="todayLabel" class="today-label"></span><button id="adminOpen" class="admin-link" hidden>✧ Administración</button><button id="logoutBtn" class="logout-btn" title="Salir" aria-label="Salir">↗</button></div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="hero-ornament left">✧<span>☾</span>✧</div>
+        <p class="eyebrow">Bajo el mismo cielo, en distintos ciclos</p>
+        <h1>El tiempo florece<br><em>en cada nacimiento.</em></h1>
+        <p class="hero-text">Un espacio íntimo para honrar el día en que cada alma llegó al mundo. La naturaleza cambia; el círculo permanece.</p>
+        <a class="text-link" href="#rueda">Descubrir la rueda <span>↓</span></a>
+        <div class="hero-ornament right">✧<span>☽</span>✧</div>
+      </section>
+
+      <section id="rueda" class="wheel-section">
+        <div class="section-heading">
+          <p class="eyebrow">I · El ciclo perpetuo</p>
+          <h2>La rueda del <em>año</em></h2>
+          <p>Ocho umbrales entre la luz y la sombra. Cada estación tiene su propia forma de florecer.</p>
+        </div>
+        <div class="wheel-layout">
+          <div class="wheel-frame">
+            <div class="wheel-halo"></div>
+            <svg id="yearWheel" viewBox="0 0 640 640" role="img" aria-label="Rueda del año con ocho festividades, signos zodiacales y fases lunares"></svg>
+            <div class="wheel-caption"><span>✧</span><b>ANNUS<br>ARcanus</b><small>EL ETERNO RETORNO</small></div>
+          </div>
+          <aside class="season-panel">
+            <p class="eyebrow">El umbral presente</p>
+            <div id="seasonGlyph" class="season-glyph">❋</div>
+            <h3 id="seasonTitle">El ciclo despierta</h3>
+            <p id="seasonText">La rueda gira y la naturaleza nos recuerda que todo tiene su tiempo.</p>
+            <div class="season-meta"><span id="sabbatName">—</span><span id="sabbatDate">—</span></div>
+            <div class="moon-row"><span>Fase lunar de hoy</span><b id="moonPhase">—</b></div>
+            <div id="eclipseNotice" class="eclipse-notice" hidden>☽ Próximo eclipse: <span></span></div>
+          </aside>
+        </div>
+        <div class="sabbat-strip" id="sabbatStrip" aria-label="Festividades de la rueda del año"></div>
+      </section>
+
+      <section id="cumpleanos" class="birthday-section">
+        <div class="section-heading">
+          <p class="eyebrow">II · Días para celebrar</p>
+          <h2>Las flores del <em>círculo</em></h2>
+          <p>Los nombres aparecen como pequeños destellos. Selecciona una varita para abrir su tarjeta de celebración.</p>
+        </div>
+        <div class="birthday-summary"><div><span class="summary-number" id="birthdayCount">0</span><span>nacimientos visibles</span></div><div class="summary-note">Sin años, solo el día y el mes. <span>✧</span></div></div>
+        <div id="birthdayConstellation" class="birthday-constellation"></div>
+        <div id="emptyBirthdays" class="empty-state" hidden><span>✿</span><h3>El jardín espera sus nombres</h3><p>Las celebraciones aparecerán aquí cuando la administración cargue el registro y cada persona tenga visibilidad pública.</p></div>
+        <div class="month-list-wrap">
+          <div class="month-list-heading"><div><p class="eyebrow">El calendario del coven</p><h3>Doce capítulos, <em>un mismo círculo</em></h3></div><span>✧ 12 ✧</span></div>
+          <div id="monthList" class="month-list"></div>
+        </div>
+      </section>
+
+      <section id="circulo" class="circle-section">
+        <div class="circle-seal">☽ <span>✧</span> ☾</div>
+        <p class="eyebrow">III · Nuestro pequeño santuario</p>
+        <h2>Un círculo, <em>muchas estaciones.</em></h2>
+        <p>Que cada vuelta al sol encuentre un motivo para celebrar. Que la amistad sea refugio, raíz y constelación.</p>
+        <div class="social-links" id="socialLinks"><span>Encuéntranos en</span><a href="#" data-social="instagram">Instagram ↗</a><a href="#" data-social="tiktok">TikTok ↗</a></div>
+      </section>
+    </main>
+
+    <footer><span>✧ CUMPLEAÑOS COVEN · BOGOTÁ ✧</span><span>Hecho con cuidado, bajo la misma luna.</span></footer>
+  </div>
+
+  <div id="birthdayModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="cardName">
+    <button class="modal-backdrop" data-close-modal aria-label="Cerrar"></button>
+    <article class="birthday-card">
+      <button class="modal-close" data-close-modal aria-label="Cerrar">×</button>
+      <div class="card-wreath" id="cardWreath">❀ ✧ ❀</div>
+      <p class="eyebrow">Una vuelta más alrededor del sol</p>
+      <h2 id="cardName">Nombre</h2>
+      <div class="card-date" id="cardDate">00 · Mes</div>
+      <div class="card-divider">✧ ☽ ✧</div>
+      <p class="card-zodiac" id="cardZodiac">Signo zodiacal</p>
+      <p class="card-wish">Que la vida te encuentre floreciendo.</p>
+      <div class="card-footer">CUMPLEAÑOS COVEN · BOGOTÁ</div>
+    </article>
+  </div>
+
+  <div id="adminPanel" class="admin-panel" hidden>
+    <div class="admin-backdrop" data-close-admin></div>
+    <aside class="admin-drawer">
+      <div class="admin-top"><div><p class="eyebrow">Acceso de guardiana</p><h2>Administración</h2></div><button data-close-admin class="modal-close">×</button></div>
+      <p class="admin-intro">Solo la persona administradora puede añadir, editar o retirar registros.</p>
+      <form id="birthdayForm" class="admin-form">
+        <input type="hidden" id="editId">
+        <label>Nombre<input id="personName" maxlength="70" required placeholder="Nombre para mostrar"></label>
+        <div class="form-grid"><label>Día<input id="personDay" type="number" min="1" max="31" required></label><label>Mes<select id="personMonth" required></select></label></div>
+        <label>Visibilidad<select id="personPrivacy"><option value="public">Todas las personas del círculo</option><option value="admin">Solo administración</option></select></label>
+        <label>Foto (opcional)<input id="personPhoto" type="url" placeholder="https://…"></label>
+        <div class="form-buttons"><button class="primary-btn" type="submit">Guardar nacimiento</button><button id="cancelEdit" class="quiet-btn" type="button" hidden>Cancelar edición</button></div>
+        <p id="adminMessage" class="form-error" role="status"></p>
+      </form>
+      <div class="import-box"><h3>Importar cumpleaños</h3><p>Sube un archivo JSON con los registros revisados. No se muestran años de nacimiento.</p><input id="importFile" type="file" accept=".json,application/json"><button id="importBtn" class="quiet-btn" type="button">Importar archivo</button><a href="/plantilla-cumpleanos.json" download>Descargar plantilla JSON</a></div>
+      <div class="admin-list-head"><h3>Registros</h3><span id="adminCount">0</span></div>
+      <div id="adminBirthdayList" class="admin-birthday-list"></div>
+      <div class="admin-foot">Los registros privados solo son visibles desde este panel.</div>
+    </aside>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
