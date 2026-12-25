@@ -76,3 +76,12 @@ body:before{background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(
 @media(max-width:900px){.wheel-birthdays{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.wheel-birthdays{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wheel-birthday-card{min-height:112px;padding:12px 8px}.wheel-birthday-card b{font-size:18px}.wheel-birthdays-heading h3{font-size:27px}.wheel-sabbat{font-size:15px}.wheel-zodiac{font-size:20px}}
 @media(max-width:380px){.wheel-birthdays{grid-template-columns:1fr}}
+
+.birthday-card[data-season="yule"]{background:radial-gradient(ellipse at 50% 0,#55768c,var(--season-panel) 58%,#101923)}
+.birthday-card[data-season="imbolc"]{background:radial-gradient(ellipse at 50% 0,#866a91,var(--season-panel) 58%,#21182a)}
+.birthday-card[data-season="ostara"]{background:radial-gradient(ellipse at 50% 0,#698b5c,var(--season-panel) 60%,#18231d)}
+.birthday-card[data-season="beltane"]{background:radial-gradient(ellipse at 50% 0,#9d4f70,var(--season-panel) 60%,#2a1722)}
+.birthday-card[data-season="litha"]{background:radial-gradient(ellipse at 50% 0,#b47b2f,var(--season-panel) 60%,#2b2114)}
+.birthday-card[data-season="lughnasadh"]{background:radial-gradient(ellipse at 50% 0,#9a713c,var(--season-panel) 60%,#2a2016)}
+.birthday-card[data-season="mabon"]{background:radial-gradient(ellipse at 50% 0,#89523d,var(--season-panel) 60%,#281b19)}
+.birthday-card[data-season="samhain"]{background:radial-gradient(ellipse at 50% 0,#57436b,var(--season-panel) 60%,#17131e)}
