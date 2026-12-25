@@ -34,7 +34,7 @@ body:before{background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(
 .season-glyph,.season-meta span:first-child,.moon-row b,.circle-seal,.wheel-caption,.wheel-symbol,.wheel-moon,.wheel-zodiac,.wheel-star{color:var(--season-accent);fill:var(--season-accent)}
 .wheel-frame{filter:drop-shadow(0 0 25px color-mix(in srgb,var(--season-glow) 20%,transparent))}
 .wheel-outer{fill:none;stroke:var(--season-accent);stroke-width:2;opacity:.8}
-.wheel-sector{fill:color-mix(in srgb,var(--season-panel) 72%,var(--season-glow));stroke:color-mix(in srgb,var(--season-accent) 70%,transparent);stroke-width:1.2;opacity:.86;transition:fill .35s,opacity .35s}
+.wheel-sector{stroke:color-mix(in srgb,var(--season-accent) 70%,transparent);stroke-width:1.2;opacity:.86;transition:fill .35s,opacity .35s}
 .wheel-sector-line{fill:none;stroke:var(--season-accent);stroke-width:1;opacity:.4}
 .wheel-sabbat-hit{cursor:pointer;outline:none}
 .wheel-sabbat-hit:hover .wheel-sector,.wheel-sabbat-hit:focus .wheel-sector,.wheel-sabbat-hit.is-active .wheel-sector{fill:var(--season-glow);opacity:1;filter:url(#wheelGlow)}
@@ -151,3 +151,37 @@ body:before{background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(
 .sabbat-wand-hit.is-open .wand-aura{opacity:.65;r:29}
 
 .wheel-sabbat-open{font-size:10px;letter-spacing:.12em}
+
+/* Engraved botanical Wheel of the Year — ornamental rings, wreath and seasonal panels */
+.wheel-section[hidden]{display:none!important}
+.wheel-frame{width:min(96vw, min(92vh, 1440px));max-width:1440px}
+.wheel-frame svg{overflow:visible}
+.wheel-outer{fill:none;stroke:var(--season-accent);stroke-width:2.2;opacity:.9}
+.wheel-outer-inner{fill:none;stroke:var(--season-accent);stroke-width:.75;opacity:.48}
+.wheel-sector{stroke:color-mix(in srgb,var(--season-accent) 72%,transparent);stroke-width:1.25;opacity:.95;transition:filter .3s,opacity .3s}
+.wheel-sector-ornament{fill:none;stroke:var(--season-accent);stroke-width:1.4;opacity:.8}
+.wheel-sector-ornament.inner{stroke-width:.75;opacity:.48}
+.wheel-spoke{stroke:var(--season-accent);stroke-width:1;opacity:.55}
+.wheel-sabbat-hit:hover .wheel-sector,.wheel-sabbat-hit:focus .wheel-sector,.wheel-sabbat-hit.is-active .wheel-sector{filter:brightness(1.38) drop-shadow(0 0 5px var(--season-glow));opacity:1}
+.wheel-sabbat{font:15px "IM Fell English",Georgia,serif;letter-spacing:.12em;fill:var(--season-text);pointer-events:none}
+.wheel-sabbat-open{font-size:11px}
+.wheel-date-label{font:8px var(--sans);letter-spacing:.16em;fill:var(--season-text);opacity:.76;pointer-events:none}
+.wheel-zodiac{font:25px Georgia,serif;fill:var(--season-text);opacity:.96}
+.wheel-moon{font:17px Georgia,serif;fill:var(--season-accent)}
+.wheel-filigree-ring{fill:none;stroke:var(--season-accent);stroke-width:.65;opacity:.55}
+.wheel-filigree-ring.ring-0,.wheel-filigree-ring.ring-5{stroke-width:1.4;opacity:.75}
+.wheel-tick{stroke:var(--season-accent);stroke-width:.7;opacity:.72}
+.wheel-leaf path:first-child{fill:color-mix(in srgb,var(--season-glow) 32%,var(--season-panel));stroke:var(--season-accent);stroke-width:.75;opacity:.96}
+.wheel-leaf path:last-child{fill:none;stroke:var(--season-accent);stroke-width:.55;opacity:.8}
+.wheel-blossom ellipse{fill:var(--season-panel);stroke:var(--season-accent);stroke-width:.8}
+.wheel-blossom circle{fill:var(--season-accent)}
+.wheel-inner-season{font:7px var(--sans);letter-spacing:.1em;fill:var(--season-accent);opacity:.95}
+.wheel-core{fill:url(#wheelCoreFill);stroke:var(--season-accent);stroke-width:1.5}
+.wheel-core-inner{fill:none;stroke:var(--season-accent);stroke-width:.8;stroke-dasharray:2 3}
+.wheel-compass{fill:none;stroke:var(--season-accent);stroke-width:1.3;opacity:.9}
+.wheel-compass-small{fill:none;stroke:var(--season-accent);stroke-width:.7;opacity:.65}
+.wheel-center-disc{fill:var(--season-panel);stroke:var(--season-accent);stroke-width:1}
+.discover-wheel-btn{font-family:inherit;cursor:pointer;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--season-accent);padding:8px 0;transition:color .2s,border-color .2s}
+.discover-wheel-btn:hover{color:var(--season-text);border-color:var(--season-accent)}
+.discover-wheel-btn:focus-visible{outline:1px solid var(--gold);outline-offset:6px}
+@media(max-width:650px){.wheel-frame{width:100%;max-width:100%;margin:0 auto;transform:none}.wheel-sabbat{font-size:14px}.wheel-date-label{font-size:8px}.wheel-zodiac{font-size:22px}.wheel-inner-season{font-size:6.5px}}
