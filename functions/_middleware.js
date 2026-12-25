@@ -72,9 +72,12 @@ export async function onRequest(context) {
       try { parsedOrigin = new URL(origin); } catch {
         return new Response("Origen no permitido.", { status: 403 });
       }
-      // Pages may expose an internal Host header to Functions. Compare
-      // the browser Origin with the public hostname in the request URL.
-      if (parsedOrigin.protocol !== "https:" || parsedOrigin.host.toLowerCase() !== url.host.toLowerCase()) {
+      // Trust only the portal's official Pages hostname (including its
+      // generated deployment subdomains), never an arbitrary external site.
+      const originHost = parsedOrigin.hostname.toLowerCase();
+      const allowedOrigin = originHost === "cumpleanoscoven.pages.dev" ||
+        originHost.endsWith(".cumpleanoscoven.pages.dev");
+      if (parsedOrigin.protocol !== "https:" || !allowedOrigin) {
         return new Response("Origen no permitido.", { status: 403 });
       }
     }
