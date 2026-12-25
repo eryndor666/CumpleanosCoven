@@ -35,11 +35,11 @@ function renderWheel(){
  const signs=['♑','♒','♓','♈','♉','♊','♋','♌','♍','♎','♏','♐'];
  for(let i=0;i<8;i++){
   const s=sabbats[i],mid=i*45,active=state.selectedSabbat===s.name,open=state.wandOpenSabbat===s.name;
-  const [wx,wy]=polar(cx,cy,174,mid),[tx,ty]=polar(cx,cy,249,mid),[dx,dy]=polar(cx,cy,225,mid),[sx,sy]=polar(cx,cy,204,mid);
+  const [wx,wy]=polar(cx,cy,174,mid),[tx,ty]=polar(cx,cy,open?274:249,mid),[dx,dy]=polar(cx,cy,225,mid),[sx,sy]=polar(cx,cy,204,mid);
   out+=`<g class="wheel-sabbat-hit ${active?'is-active':''}" data-sabbat="${s.name}" role="button" tabindex="0" aria-label="Seleccionar ${s.name}">
   <path class="wheel-sector" d="${sectorPath(cx,cy,274,190,mid-21,mid+21)}"/>
   <path class="wheel-sector-line" d="${arcPath(cx,cy,274,mid-21,mid+21)}"/>
-  <text class="wheel-sabbat" x="${tx}" y="${ty+4}" text-anchor="middle">${s.name.toUpperCase()}</text>
+  <text class="wheel-sabbat ${open?'wheel-sabbat-open':''}" x="${tx}" y="${ty+4}" text-anchor="middle">${s.name.toUpperCase()}</text>
   ${open?'':`<text class="wheel-date-label" x="${dx}" y="${dy+3}" text-anchor="middle">${s.date.toUpperCase()}</text><text class="wheel-season-label" x="${sx}" y="${sy+3}" text-anchor="middle">${s.season.toUpperCase()}</text>`}
   </g>
   <g class="sabbat-wand-hit ${open?'is-open':''}" data-wand-sabbat="${s.name}" role="button" tabindex="0" aria-label="Mostrar cumpleaños en ${s.name}" transform="translate(${wx} ${wy}) rotate(${mid+45})">
