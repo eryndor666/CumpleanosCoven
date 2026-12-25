@@ -26,7 +26,15 @@ async function getRole(req, env) {
   if(diff!==0)return null;
   try { const p=JSON.parse(new TextDecoder().decode(fromB64u(payload))); return p.exp>Date.now()&&["visitor","admin"].includes(p.role)?p.role:null; } catch { return null; }
 }
-function sameOrigin(req) { return !req.headers.get("Origin") || req.headers.get("Origin")===new URL(req.url).origin; }
+function sameOrigin(req) {
+  const origin = req.headers.get("Origin");
+  if (!origin) return true;
+  let parsed;
+  try { parsed = new URL(origin); } catch { return false; }
+  const host = parsed.hostname.toLowerCase();
+  const allowed = host === "cumpleanoscoven.pages.dev" || host.endsWith(".cumpleanoscoven.pages.dev");
+  return parsed.protocol === "https:" && allowed;
+}
 function validBirthday(b, requireId=true) {
   if(!b||typeof b.name!=="string"||!b.name.trim()||b.name.length>70||!Number.isInteger(b.day)||b.day<1||b.day>31||!Number.isInteger(b.month)||b.month<1||b.month>12||!["public","admin","private","discreet"].includes(b.privacy))return false;
   if(requireId && (typeof b.id!=="string"||!b.id||b.id.length>100))return false;
