@@ -39,9 +39,9 @@ function renderWheel(){
   out+=`<g class="wheel-sabbat-hit ${active?'is-active':''}" data-sabbat="${s.name}" role="button" tabindex="0" aria-label="Seleccionar ${s.name}">
   <path class="wheel-sector" d="${sectorPath(cx,cy,274,190,mid-21,mid+21)}"/>
   <path class="wheel-sector-line" d="${arcPath(cx,cy,274,mid-21,mid+21)}"/>
-  <text class="wheel-sabbat" x="${tx[0]}" y="${tx[1]+4}" text-anchor="middle">${s.name.toUpperCase()}</text>
-  <text class="wheel-date-label" x="${dx[0]}" y="${dy[1]+3}" text-anchor="middle">${s.date.toUpperCase()}</text>
-  <text class="wheel-season-label" x="${sx[0]}" y="${sx[1]+3}" text-anchor="middle">${s.season.toUpperCase()}</text>
+  <text class="wheel-sabbat" x="${tx}" y="${ty+4}" text-anchor="middle">${s.name.toUpperCase()}</text>
+  <text class="wheel-date-label" x="${dx}" y="${dy+3}" text-anchor="middle">${s.date.toUpperCase()}</text>
+  <text class="wheel-season-label" x="${sx}" y="${sy+3}" text-anchor="middle">${s.season.toUpperCase()}</text>
   </g>
   <g class="sabbat-wand-hit" data-wand-sabbat="${s.name}" role="button" tabindex="0" aria-label="Ver cumpleaños de ${s.name}" transform="translate(${wx[0]} ${wy[1]}) rotate(${mid+45})">
     <circle class="wand-aura" r="23"/><path class="wand-shaft" d="M-10 12 L10 -12"/><path class="wand-handle" d="M-10 12 L-6 8"/><path class="wand-spark" d="M0 -23 L2 -17 L8 -15 L2 -13 L0 -7 L-2 -13 L-8 -15 L-2 -17 Z M17 1 L18 5 L22 6 L18 8 L17 12 L15 8 L11 6 L15 5 Z M-17 -7 L-16 -3 L-12 -2 L-16 0 L-17 4 L-19 0 L-23 -2 L-19 -3 Z"/>
@@ -51,14 +51,14 @@ function renderWheel(){
  for(let i=0;i<8;i++){const [x,y]=polar(cx,cy,286,i*45+22.5);out+=`<text class="wheel-moon" x="${x}" y="${y+4}" text-anchor="middle">${['☽','◔','◐','◕','●','◕','◑','◔'][i]}</text>`}
  for(let i=0;i<64;i++){const [x,y]=polar(cx,cy,i%4===0?280:282,i*5.625);out+=`<circle class="wheel-star" cx="${x}" cy="${y}" r="${i%4===0?2:1}"/>`}
  out+='<circle class="wheel-core" cx="320" cy="320" r="91"/><circle class="wheel-core-inner" cx="320" cy="320" r="76"/><text class="wheel-center-star" x="320" y="328" text-anchor="middle">✧</text>';
- svg.innerHTML=out;renderWheelMarkers();
+ svg.innerHTML=out;
  svg.querySelectorAll('[data-sabbat]').forEach(el=>{const choose=()=>selectSabbat(el.dataset.sabbat);el.addEventListener('click',choose);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}})});
  svg.querySelectorAll('[data-wand-sabbat]').forEach(el=>{const open=e=>{e.stopPropagation();toggleSabbatBirthdays(el.dataset.wandSabbat)};el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(e)}})});
 }
 function nextBirthdayDate(person){const now=new Date(),year=now.getFullYear();let date=new Date(year,person.month-1,person.day);date.setHours(12,0,0,0);if(date<new Date(now.getFullYear(),now.getMonth(),now.getDate()))date=new Date(year+1,person.month-1,person.day);return date}
 function selectSabbat(name){const s=sabbats.find(x=>x.name===name);if(!s)return;state.selectedSabbat=name;const theme=sabbatThemes[name];document.documentElement.dataset.sabbat=name.toLowerCase();$('#seasonGlyph').textContent=theme.glyph;$('#seasonTitle').textContent=s.name+' · '+s.season;$('#seasonText').textContent=s.text;$('#sabbatName').textContent=s.name;$('#sabbatDate').textContent=s.date;$('#wheelCoreGlyph').textContent=theme.glyph;$('#wheelCoreSub').textContent=theme.subtitle;$('#sabbatStrip').querySelectorAll('[data-sabbat]').forEach(el=>el.classList.toggle('is-active',el.dataset.sabbat===name));renderWheel();$('#wheelBirthdays').classList.toggle('theme-focus',true)}
 function renderSeason(){const now=new Date(),s=seasonFor(now);state.selectedSabbat=s.name;$('#todayLabel').textContent=now.toLocaleDateString('es-CO',{day:'numeric',month:'long'});$('#moonPhase').textContent=moonName(now);$('#sabbatStrip').innerHTML=sabbats.map(x=>`<button type="button" class="sabbat-item ${x.name===s.name?'is-active':''}" data-sabbat="${x.name}"><b>${x.glyph}</b><span>${x.name} · ${x.date}</span></button>`).join('');$('#sabbatStrip').querySelectorAll('[data-sabbat]').forEach(el=>el.addEventListener('click',()=>selectSabbat(el.dataset.sabbat)));selectSabbat(s.name)}
-function sabbatIndexForDate(date){const key=date.getMonth()*100+date.getDate();let idx=sabbats.length-1;for(let i=0;i<sabbats.length;i++){const boundary=sabbats[i].month*100+sabbats[i].day;if(key>=boundary)idx=i;else break}return idx}
+function sabbatIndexForDate(date){const key=date.getMonth()*100+date.getDate(),ordered=[...sabbats].sort((a,b)=>a.month-b.month||a.day-b.day);let idx=ordered.length-1;for(let i=0;i<ordered.length;i++){const boundary=ordered[i].month*100+ordered[i].day;if(key>=boundary)idx=i;else break}return sabbats.indexOf(ordered[idx])}
 function toggleSabbatBirthdays(name){const s=sabbats.find(x=>x.name===name);if(!s)return;selectSabbat(name);const panel=$('#sabbatBirthdayPanel'),list=$('#sabbatBirthdayList');const idx=sabbats.indexOf(s);const people=publicRecords().filter(x=>sabbatIndexForDate(new Date(2001,x.month-1,x.day))===idx).sort(sortBirthdays);$('#sabbatBirthdayTitle').textContent='Bajo el umbral de '+s.name;list.innerHTML=people.map(x=>`<button type="button" class="sabbat-person" data-birthday="${esc(x.id)}"><span class="person-wand">✧</span><span><b>${esc(x.name)}</b><small>${fmt(x.day,x.month)} · ${sign(x.day,x.month)}</small></span><span class="person-arrow">↗</span></button>`).join('')||'<p class="sabbat-empty">Todavía no hay cumpleaños públicos asociados a este Sabbat.</p>';panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'nearest'});list.querySelectorAll('[data-birthday]').forEach(el=>el.addEventListener('click',()=>openCard(el.dataset.birthday)))}
 function sortBirthdays(a,b){return a.month-b.month||a.day-b.day||a.name.localeCompare(b.name,'es')}
 function publicRecords(){return state.all.filter(x=>x.privacy==='public')}
