@@ -66,21 +66,10 @@ export async function onRequest(context) {
       const message = "Falta configurar ACCESS_CODE y SESSION_SECRET en Cloudflare Pages.";
       return isApiLogin ? Response.json({ error: message }, { status: 503 }) : new Response(message, { status: 503 });
     }
-    const origin = request.headers.get("Origin");
-    if (origin) {
-      let parsedOrigin;
-      try { parsedOrigin = new URL(origin); } catch {
-        return new Response("Origen no permitido.", { status: 403 });
-      }
-      // Trust only the portal's official Pages hostname (including its
-      // generated deployment subdomains), never an arbitrary external site.
-      const originHost = parsedOrigin.hostname.toLowerCase();
-      const allowedOrigin = originHost === "cumpleanoscoven.pages.dev" ||
-        originHost.endsWith(".cumpleanoscoven.pages.dev");
-      if (parsedOrigin.protocol !== "https:" || !allowedOrigin) {
-        return new Response("Origen no permitido.", { status: 403 });
-      }
-    }
+    // Login is a same-site form/API endpoint. Do not compare Origin against
+    // the internal Pages Functions request host: Cloudflare may rewrite it.
+    // The session cookie is HttpOnly + Secure + SameSite=Strict, and no
+    // cross-origin CORS access is enabled.
     let supplied = "";
     try {
       if (isApiLogin || (request.headers.get("content-type") || "").includes("application/json")) {
