@@ -64,7 +64,13 @@ function renderWheel(){
  const signs=['♑','♒','♓','♈','♉','♊','♋','♌','♍','♎','♏','♐'],signNames=['CAPRICORNIO','ACUARIO','PISCIS','ARIES','TAURO','GÉMINIS','CÁNCER','LEO','VIRGO','LIBRA','ESCORPIO','SAGITARIO'];
  for(let i=0;i<12;i++){const p=polar(cx,cy,165,i*30);out+='<g class="wheel-zodiac-group" transform="translate('+p[0]+' '+p[1]+')"><text class="wheel-zodiac" text-anchor="middle" y="6">'+signs[i]+'</text><title>'+signNames[i]+'</title></g>'}
  const moons=['☽','◔','◐','◕','●','◕','◑','◔'];
- for(let i=0;i<8;i++){const p=polar(cx,cy,291,i*45+22.5);out+='<text class="wheel-moon" x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle">'+moons[i]+'</text>'}
+ // Doce divisiones calendáricas: ningún mes queda fuera de la rueda.
+ const monthShort=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+ for(let i=0;i<12;i++){
+  const start=i*30-15,mid=i*30,p=polar(cx,cy,292,mid),a=polar(cx,cy,282,start),b=polar(cx,cy,304,start);
+  out+='<path class="wheel-month-divider" d="M'+a[0]+' '+a[1]+' L'+b[0]+' '+b[1]+'"/>';
+  out+='<text class="wheel-month-label" x="'+p[0]+'" y="'+(p[1]+4)+'" text-anchor="middle"><title>'+months[i]+'</title>'+monthShort[i]+'</text>';
+ }
  [186,181,151,145,137,102].forEach((r,j)=>{out+='<circle class="wheel-filigree-ring ring-'+j+'" cx="320" cy="320" r="'+r+'"/>'});
  for(let i=0;i<64;i++){const ang=i*5.625,p=polar(cx,cy,i%4===0?282:285,ang),q=polar(cx,cy,i%4===0?289:287,ang);out+='<path class="wheel-tick" d="M'+p[0]+' '+p[1]+' L'+q[0]+' '+q[1]+'"/>'}
  for(let i=0;i<56;i++){const ang=i*(360/56),p=polar(cx,cy,143,ang);out+='<g class="wheel-leaf" transform="translate('+p[0]+' '+p[1]+') rotate('+ang+')"><path d="M0 0 C-8 -5 -9 -15 0 -20 C9 -15 8 -5 0 0Z"/><path d="M0 0 L0 -17"/></g>'}
@@ -82,9 +88,11 @@ function renderSeason(){const now=new Date(),s=seasonFor(now);state.selectedSabb
 function sabbatIndexForDate(date){const key=date.getMonth()*100+date.getDate(),ordered=[...sabbats].sort((a,b)=>a.month-b.month||a.day-b.day);let idx=ordered.length-1;for(let i=0;i<ordered.length;i++){const boundary=ordered[i].month*100+ordered[i].day;if(key>=boundary)idx=i;else break}return sabbats.indexOf(ordered[idx])}
 function toggleSabbatBirthdays(name){const opening=state.wandOpenSabbat!==name;state.wandOpenSabbat=opening?name:null;selectSabbat(name);if(opening)openSabbatBirthdayWindow(name);else closeSabbatBirthdayWindow()}
 function openSabbatBirthdayWindow(name){
- const modal=$('#sabbatBirthdayModal'),title=$('#sabbatBirthdayTitle'),list=$('#sabbatBirthdayList'),items=publicRecords().filter(x=>sabbatIndexForDate(new Date(2001,x.month-1,x.day))===sabbats.findIndex(s=>s.name===name)).sort(sortBirthdays);
+ const modal=$('#sabbatBirthdayModal'),title=$('#sabbatBirthdayTitle'),list=$('#sabbatBirthdayList');
+ const items=publicRecords().filter(x=>sabbatIndexForDate(new Date(2001,x.month-1,x.day))===sabbats.findIndex(s=>s.name===name)).sort(sortBirthdays);
+ const monthNames=[...new Set(items.map(x=>months[x.month-1]))];
  title.textContent='Celebraciones de '+name;
- $('#sabbatBirthdayIntro').textContent=items.length?'Personas que celebran su vuelta al sol en este umbral.':'Todavía no hay cumpleaños públicos asociados a este Sabbat.';
+ $('#sabbatBirthdayIntro').textContent=items.length?'Meses comprendidos: '+monthNames.join(' · ')+'. '+items.length+' cumpleaños en este tramo del ciclo.':'Este tramo todavía no tiene cumpleaños públicos registrados. Los doce meses permanecen representados en la rueda.';
  list.innerHTML=items.length?items.map(x=>'<button type="button" class="sabbat-birthday-row" data-sabbat-person="'+esc(x.id)+'"><span class="sabbat-person-seal">✧</span><span class="sabbat-person-copy"><b>'+esc(x.name)+'</b><small>'+fmt(x.day,x.month)+' · '+sign(x.day,x.month)+'</small></span><span class="sabbat-person-arrow">↗</span></button>').join(''):'<div class="sabbat-empty-state"><span>☾</span><p>El círculo espera nuevas celebraciones.</p></div>';
  modal.hidden=false;modal.querySelector('.sabbat-birthday-dialog').focus();
 }

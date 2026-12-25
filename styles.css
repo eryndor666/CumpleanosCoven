@@ -235,3 +235,7 @@ body:before{background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(
 .wheel-flower-sprig path{fill:none;stroke:var(--season-accent);stroke-width:.8;stroke-linecap:round;opacity:.8}
 .wheel-blossom ellipse{stroke-width:.9}
 .wheel-leaf path:first-child{opacity:1}
+
+/* Twelve-month calendar ring */
+.wheel-month-divider{stroke:var(--season-accent);stroke-width:1;opacity:.42;fill:none}
+.wheel-month-label{font:700 10px system-ui,sans-serif;letter-spacing:.08em;fill:var(--season-text);opacity:.92;pointer-events:none}
