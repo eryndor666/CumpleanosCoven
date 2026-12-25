@@ -114,6 +114,7 @@ function openSabbatBirthdayWindow(name){
  title.textContent='Celebraciones de '+name;
  $('#sabbatBirthdayIntro').textContent=items.length?'Meses comprendidos: '+monthNames.join(' · ')+'. '+items.length+' cumpleaños en este tramo del ciclo.':'Este tramo todavía no tiene cumpleaños públicos registrados. Los doce meses permanecen representados en la rueda.';
  list.innerHTML=items.length?items.map(x=>'<button type="button" class="sabbat-birthday-row" data-sabbat-person="'+esc(x.id)+'"><span class="sabbat-person-seal">✧</span><span class="sabbat-person-copy"><b>'+esc(x.name)+'</b><small>'+fmt(x.day,x.month)+' · '+sign(x.day,x.month)+'</small></span><span class="sabbat-person-arrow">↗</span></button>').join(''):'<div class="sabbat-empty-state"><span>☾</span><p>El círculo espera nuevas celebraciones.</p></div>';
+ list.querySelectorAll('[data-sabbat-person]').forEach(el=>el.addEventListener('click',()=>{closeSabbatBirthdayWindow();openCard(el.dataset.sabbatPerson)}));
  modal.hidden=false;modal.querySelector('.sabbat-birthday-dialog').focus();
 }
 function closeSabbatBirthdayWindow(){$('#sabbatBirthdayModal').hidden=true}
