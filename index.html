@@ -31,7 +31,7 @@
   <div id="app" class="app-shell" hidden>
     <header class="site-header">
       <a class="brand" href="#inicio" aria-label="Ir al inicio"><span class="brand-mark">☽</span><span><b>CUMPLEAÑOS COVEN</b><small>un círculo bajo las estrellas</small></span></a>
-      <nav aria-label="Navegación principal"><a href="#rueda">La rueda</a><a href="#cumpleanos">Celebraciones</a><a href="#integrantes">Integrantes</a><a href="#circulo">El círculo</a></nav>
+      <nav aria-label="Navegación principal"><a href="#rueda">La rueda</a><a href="#integrantes">Integrantes</a><a href="#circulo">El círculo</a></nav>
       <div class="header-actions"><span id="todayLabel" class="today-label"></span><button id="adminOpen" class="admin-link" hidden>Administración</button><button id="logoutBtn" class="logout-btn" title="Salir" aria-label="Salir">↗</button></div>
     </header>
     <div id="skyfall" class="skyfall-layer" aria-hidden="true"></div>
@@ -48,7 +48,7 @@
 
       <section id="rueda" class="wheel-section">
         <div class="section-heading">
-          <p class="eyebrow">I · El ciclo perpetuo</p>
+          
           <h2>La rueda del <em>año</em></h2>
           <p>Ocho umbrales entre la luz y la sombra. Cada estación tiene su propia forma de florecer.</p>
         </div>
@@ -71,34 +71,29 @@
         <div class="sabbat-strip" id="sabbatStrip" aria-label="Festividades de la rueda del año"></div><button id="currentCycleBtn" class="cycle-reset" type="button">✧ Volver al ciclo actual</button>
       </section>
 
-      <section id="cumpleanos" class="birthday-section">
+      
+
+
+      <section id="integrantes" class="members-section">
         <div class="section-heading">
-          <p class="eyebrow">II · Días para celebrar</p>
-          <h2>Las flores del <em>círculo</em></h2>
-          <p>Los nombres aparecen como pequeños destellos. Selecciona una varita para abrir su tarjeta de celebración.</p>
+          
+          <h2>Integrantes del <em>Coven</em></h2>
+          <p>Un espacio para reconocer y celebrar a cada persona que forma parte del círculo.</p>
         </div>
-        <div class="birthday-summary"><div><span class="summary-number" id="birthdayCount">0</span><span>nacimientos visibles</span></div><div class="summary-note">Sin años, solo el día y el mes. <span>✧</span></div></div>
+        <div class="members-birthday-content">
+        
+        <div class="birthday-summary"><div><span class="summary-number" id="birthdayCount">0</span><span>nacimientos visibles</span></div></div>
         <div id="birthdayConstellation" class="birthday-constellation"></div>
         <div id="emptyBirthdays" class="empty-state" hidden><span>✿</span><h3>El jardín espera sus nombres</h3><p>Las celebraciones aparecerán aquí cuando la administración cargue el registro y cada persona tenga visibilidad pública.</p></div>
         <div class="month-list-wrap">
           <div class="month-list-heading"><div><p class="eyebrow">El calendario del coven</p><h3>Doce capítulos, <em>un mismo círculo</em></h3></div><span>✧ 12 ✧</span></div>
           <div id="monthList" class="month-list"></div>
         </div>
-      </section>
-
-
-      <section id="integrantes" class="members-section">
-        <div class="section-heading">
-          <p class="eyebrow">III · El directorio</p>
-          <h2>Integrantes del <em>Coven</em></h2>
-          <p>Un listado sencillo para reconocer a quienes forman parte del círculo. Esta página es únicamente informativa.</p>
-        </div>
-        <div id="membersList" class="members-list" aria-live="polite"></div>
-        <p class="members-note">Los datos solo pueden ser modificados por administración.</p>
+      </div>
       </section>
       <section id="circulo" class="circle-section">
         <div class="circle-seal">☽ <span>✧</span> ☾</div>
-        <p class="eyebrow">III · Nuestro pequeño santuario</p>
+        
         <h2>Un círculo, <em>muchas estaciones.</em></h2>
         <p>Que cada vuelta al sol encuentre un motivo para celebrar. Que la amistad sea refugio, raíz y constelación.</p>
         <div class="social-links" id="socialLinks"><span>Encuéntranos en</span><a href="#" data-social="instagram">Instagram ↗</a><a href="#" data-social="tiktok">TikTok ↗</a></div>
