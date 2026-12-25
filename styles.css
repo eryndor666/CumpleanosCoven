@@ -260,3 +260,18 @@ body:before{background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(
 .wheel-section>.section-heading,.wheel-section>.wheel-layout,.wheel-section>.sabbat-strip,.wheel-section>.cycle-reset{position:relative;z-index:1}
 @media(max-width:650px){.season-video{opacity:.8;object-position:center center}}
 @media(prefers-reduced-motion:reduce){.season-video{display:none}}
+
+
+/* Coronas estacionales de las tarjetas de cumpleaños */
+.birthday-card-art{position:relative;isolation:isolate}
+.card-wreath{position:relative;display:grid;place-items:center;width:min(100%,360px);min-height:112px;margin:0 auto 18px;color:var(--season-accent);font-size:0}
+.card-wreath:before{content:attr(data-crown);display:block;max-width:100%;font:clamp(30px,4.5vw,58px)/1.2 var(--serif);letter-spacing:.12em;white-space:nowrap;text-align:center;filter:drop-shadow(0 4px 9px color-mix(in srgb,var(--season-accent) 42%,transparent))}
+.card-wreath:after{content:"";position:absolute;left:12%;right:12%;bottom:12px;height:35px;border:1px solid color-mix(in srgb,var(--season-accent) 52%,transparent);border-top:0;border-radius:0 0 55% 55%;opacity:.7;pointer-events:none}
+.birthday-card[data-season="yule"] .card-wreath:before{filter:drop-shadow(0 0 9px #a9d9f0)}
+.birthday-card[data-season="imbolc"] .card-wreath:before,.birthday-card[data-season="ostara"] .card-wreath:before,.birthday-card[data-season="beltane"] .card-wreath:before{filter:drop-shadow(0 0 9px #e9b6d2)}
+.birthday-card[data-season="litha"] .card-wreath:before,.birthday-card[data-season="lughnasadh"] .card-wreath:before{filter:drop-shadow(0 0 10px #edc16e)}
+.birthday-card[data-season="mabon"] .card-wreath:before{filter:drop-shadow(0 0 9px #d99a68)}
+.birthday-card[data-season="samhain"] .card-wreath:before{filter:drop-shadow(0 0 10px #b89bd8)}
+@media(max-width:650px){.birthday-card{grid-template-columns:1fr;aspect-ratio:auto;min-height:0;max-height:88vh;overflow:auto}.birthday-card-art{min-height:180px;border-right:0;border-bottom:1px solid color-mix(in srgb,var(--season-accent) 35%,transparent);padding:12px}.card-wreath{min-height:76px;margin-bottom:8px}.card-wreath:before{font-size:clamp(27px,8vw,42px)}.card-wreath:after{bottom:3px}.birthday-card-copy{padding:12px 8px}}
+/* La rueda permanece cerrada hasta la acción explícita de descubrimiento */
+.wheel-section[hidden]{display:none!important}
