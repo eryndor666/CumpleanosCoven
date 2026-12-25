@@ -29,6 +29,20 @@ Mabon:{bg:'#281b19',panel:'#3b2823',accent:'#d69b78',glow:'#bd7655',text:'#f5e6d
 Samhain:{bg:'#17131e',panel:'#282033',accent:'#c3a2d7',glow:'#8f6da8',text:'#eee5f4',glyph:'☽',subtitle:'EL VELO ENTRE LOS MUNDOS'}
 };
 function sectorPath(cx,cy,rOuter,rInner,a0,a1){const p1=polar(cx,cy,rOuter,a0),p2=polar(cx,cy,rOuter,a1),p3=polar(cx,cy,rInner,a1),p4=polar(cx,cy,rInner,a0),large=a1-a0>180?1:0;return `M${p1[0]} ${p1[1]} A${rOuter} ${rOuter} 0 ${large} 1 ${p2[0]} ${p2[1]} L${p3[0]} ${p3[1]} A${rInner} ${rInner} 0 ${large} 0 ${p4[0]} ${p4[1]} Z`}
+
+function sabbatIllustration(index,x,y){
+ const motifs=[
+ '<path d="M0 -18 L-12 4 H12 Z M0 -9 L-9 9 H9 Z M0 8 V17 M-14 -12 L-18 -16 M14 -12 L18 -16"/><path d="M-18 0 l-4 -4 m4 4 l-4 4 M18 0 l4 -4 m-4 4 l4 4"/>',
+ '<path d="M-8 15 V-3 Q-8 -13 0 -19 Q8 -13 8 -3 V15 Z M-12 15 H12 M0 -23 Q-4 -29 0 -33 Q4 -29 0 -23"/><path d="M-4 2 Q0 -5 4 2"/>',
+ '<path d="M0 -19 C15 -8 13 11 0 18 C-13 11 -15 -8 0 -19Z M0 -14 V14 M-1 -3 Q-12 -13 -15 -8 M1 3 Q12 -7 15 -2"/><circle cx="0" cy="1" r="4"/>',
+ '<path d="M0 17 C-18 6 -14 -7 0 -18 C14 -7 18 6 0 17Z M0 -15 V15 M-13 -4 L13 5 M13 -4 L-13 5"/><circle r="4"/>',
+ '<circle r="9"/><path d="M0 -25 V-14 M0 14 V25 M-25 0 H-14 M14 0 H25 M-18 -18 L-10 -10 M10 10 L18 18 M18 -18 L10 -10 M-10 10 L-18 18"/><circle r="3"/>',
+ '<path d="M0 18 V-17 M0 -8 Q-13 -17 -13 -25 Q-2 -24 0 -15 M0 -1 Q13 -10 13 -19 Q2 -18 0 -8 M0 7 Q-12 0 -16 -6 Q-4 -7 0 0"/><path d="M-5 18 H5"/>',
+ '<path d="M0 -17 C-18 -17 -19 7 0 17 C19 7 18 -17 0 -17Z M0 -14 V14 M-2 -3 Q-13 -15 -17 -7 M2 2 Q13 -10 17 -2"/><path d="M0 -17 Q-3 -25 -10 -27"/>',
+ '<path d="M-17 0 Q-4 -20 15 -12 Q2 -4 -17 0Z M-17 0 L17 0 M-7 0 L-2 12 L4 0 M-2 12 L-7 18 M-2 12 L5 17"/><path d="M12 -19 A12 12 0 1 0 22 -2 A10 10 0 0 1 12 -19Z"/>'
+ ];
+ return '<g class="sabbat-art" transform="translate('+x+' '+y+')"><circle class="sabbat-art-halo" r="34"/><circle class="sabbat-art-ring" r="30"/><path class="sabbat-art-vine" d="M-27 19 Q-39 0 -25 -22 M27 19 Q39 0 25 -22 M-28 8 Q-37 3 -38 -7 M28 8 Q37 3 38 -7"/><path class="sabbat-art-leaves" d="M-27 8 Q-40 -1 -38 -10 Q-27 -7 -27 8 M27 8 Q40 -1 38 -10 Q27 -7 27 8 M-24 -9 Q-32 -20 -26 -27 Q-18 -20 -24 -9 M24 -9 Q32 -20 26 -27 Q18 -20 24 -9"/><g class="sabbat-art-drawing">'+motifs[index]+'</g><circle class="sabbat-art-berry" cx="-31" cy="16" r="2.2"/><circle class="sabbat-art-berry" cx="31" cy="16" r="2.2"/><path class="sabbat-art-star" d="M0 -37 L2 -32 L7 -30 L2 -28 L0 -23 L-2 -28 L-7 -30 L-2 -32Z"/></g>';
+}
 function renderWheel(){
  const svg=$('#yearWheel'),cx=320,cy=320;let out='<defs>';
  out+='<radialGradient id="wheelPaper"><stop offset="0" stop-color="#30233a"/><stop offset=".72" stop-color="#211827"/><stop offset="1" stop-color="#120f18"/></radialGradient><radialGradient id="wheelCoreFill"><stop offset="0" stop-color="#3b2b45"/><stop offset="1" stop-color="#120f18"/></radialGradient><linearGradient id="wandGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset=".5" stop-color="#c5a66b"/><stop offset="1" stop-color="#8b65a3"/></linearGradient><filter id="wheelGlow"><feGaussianBlur stdDeviation="3"/></filter>';
@@ -72,7 +86,17 @@ function nextBirthdayDate(person){const now=new Date(),year=now.getFullYear();le
 function selectSabbat(name){const s=sabbats.find(x=>x.name===name);if(!s)return;state.selectedSabbat=name;const theme=sabbatThemes[name];document.documentElement.dataset.sabbat=name.toLowerCase();$('#seasonGlyph').textContent=theme.glyph;$('#seasonTitle').textContent=s.name+' · '+s.season;$('#seasonText').textContent=s.text;$('#sabbatName').textContent=s.name;$('#sabbatDate').textContent=s.date;$('#wheelCoreGlyph').textContent=theme.glyph;$('#wheelCoreSub').textContent=theme.subtitle;$('#sabbatStrip').querySelectorAll('[data-sabbat]').forEach(el=>el.classList.toggle('is-active',el.dataset.sabbat===name));renderWheel()}
 function renderSeason(){const now=new Date(),s=seasonFor(now);state.selectedSabbat=s.name;$('#todayLabel').textContent=now.toLocaleDateString('es-CO',{day:'numeric',month:'long'});$('#moonPhase').textContent=moonName(now);$('#sabbatStrip').innerHTML=sabbats.map(x=>`<button type="button" class="sabbat-item ${x.name===s.name?'is-active':''}" data-sabbat="${x.name}"><b>${x.glyph}</b><span>${x.name} · ${x.date}</span></button>`).join('');$('#sabbatStrip').querySelectorAll('[data-sabbat]').forEach(el=>el.addEventListener('click',()=>selectSabbat(el.dataset.sabbat)));selectSabbat(s.name)}
 function sabbatIndexForDate(date){const key=date.getMonth()*100+date.getDate(),ordered=[...sabbats].sort((a,b)=>a.month-b.month||a.day-b.day);let idx=ordered.length-1;for(let i=0;i<ordered.length;i++){const boundary=ordered[i].month*100+ordered[i].day;if(key>=boundary)idx=i;else break}return sabbats.indexOf(ordered[idx])}
-function toggleSabbatBirthdays(name){state.wandOpenSabbat=state.wandOpenSabbat===name?null:name;selectSabbat(name)}
+function toggleSabbatBirthdays(name){const opening=state.wandOpenSabbat!==name;state.wandOpenSabbat=opening?name:null;selectSabbat(name);if(opening)openSabbatBirthdayWindow(name);else closeSabbatBirthdayWindow()}
+function openSabbatBirthdayWindow(name){
+ const modal=$('#sabbatBirthdayModal'),title=$('#sabbatBirthdayTitle'),list=$('#sabbatBirthdayList');
+ const items=publicRecords().filter(x=>sabbatIndexForDate(new Date(2001,x.month-1,x.day))===sabbats.findIndex(s=>s.name===name)).sort(sortBirthdays);
+ const monthNames=[...new Set(items.map(x=>months[x.month-1]))];
+ title.textContent='Celebraciones de '+name;
+ $('#sabbatBirthdayIntro').textContent=items.length?'Meses comprendidos: '+monthNames.join(' · ')+'. '+items.length+' cumpleaños en este tramo del ciclo.':'Este tramo todavía no tiene cumpleaños públicos registrados. Los doce meses permanecen representados en la rueda.';
+ list.innerHTML=items.length?items.map(x=>'<button type="button" class="sabbat-birthday-row" data-sabbat-person="'+esc(x.id)+'"><span class="sabbat-person-seal">✧</span><span class="sabbat-person-copy"><b>'+esc(x.name)+'</b><small>'+fmt(x.day,x.month)+' · '+sign(x.day,x.month)+'</small></span><span class="sabbat-person-arrow">↗</span></button>').join(''):'<div class="sabbat-empty-state"><span>☾</span><p>El círculo espera nuevas celebraciones.</p></div>';
+ modal.hidden=false;modal.querySelector('.sabbat-birthday-dialog').focus();
+}
+function closeSabbatBirthdayWindow(){$('#sabbatBirthdayModal').hidden=true}
 function sortBirthdays(a,b){return a.month-b.month||a.day-b.day||a.name.localeCompare(b.name,'es')}
 function publicRecords(){return state.all.filter(x=>x.privacy==='public')}
 function renderBirthdays(){const visible=publicRecords().sort(sortBirthdays);state.birthdays=visible;renderMembers();$('#birthdayCount').textContent=visible.length;$('#emptyBirthdays').hidden=visible.length>0;$('#birthdayConstellation').innerHTML=visible.map(x=>`<button class="birthday-token season-${seasonFor(new Date(nextBirthdayDate(x))).name.toLowerCase()}" data-birthday="${esc(x.id)}"><span class="wand">🪄</span><span><span class="token-name">${esc(x.name)}</span><span class="token-date">${fmt(x.day,x.month)} · ${sign(x.day,x.month)}</span></span></button>`).join('');$('#monthList').innerHTML=months.map((m,i)=>{let rows=visible.filter(x=>x.month===i+1);return `<details class="month-item"><summary>${m}<span>${rows.length?rows.length+' ✧':'—'}</span></summary><div class="month-people">${rows.length?rows.map(x=>`<button data-birthday="${esc(x.id)}">${esc(x.name)} · ${x.day}</button>`).join(''):'Aún no hay celebraciones públicas.'}</div></details>`}).join('');document.querySelectorAll('[data-birthday]').forEach(el=>el.addEventListener('click',()=>openCard(el.dataset.birthday)));renderWheel()}
