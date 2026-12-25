@@ -49,7 +49,7 @@ function renderWheel(){
    const people=publicRecords().filter(x=>sabbatIndexForDate(new Date(2001,x.month-1,x.day))===i).sort(sortBirthdays);
    out+=`<g class="wheel-inline-birthdays" transform="translate(320 320) rotate(${mid})">`;
    if(people.length){
-    people.forEach((p,j)=>{const y=-208-j*10;out+=`<g class="wheel-birthday-name" data-wheel-birthday="${esc(p.id)}" role="button" tabindex="0" aria-label="Abrir cumpleaños de ${esc(p.name)}"><rect x="-74" y="${y-8}" width="148" height="10" rx="4"/><text x="0" y="${y}" text-anchor="middle">${esc(p.name)} · ${fmt(p.day,p.month).split(' · ')[0]}</text></g>`});
+    people.forEach((p,j)=>{const y=-204-j*8;out+=`<g class="wheel-birthday-name" data-wheel-birthday="${esc(p.id)}" role="button" tabindex="0" aria-label="Abrir cumpleaños de ${esc(p.name)}"><rect x="-74" y="${y-8}" width="148" height="10" rx="4"/><text x="0" y="${y}" text-anchor="middle" textLength="140" lengthAdjust="spacingAndGlyphs">${esc(p.name)} · ${fmt(p.day,p.month).split(' · ')[0]}</text></g>`});
    }else{out+='<text class="wheel-no-birthdays" x="0" y="-218" text-anchor="middle">SIN CUMPLEAÑOS PÚBLICOS</text>'}
    out+='</g>';
   }
