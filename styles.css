@@ -226,3 +226,12 @@ body:before{background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(
 .skyfall-1{color:#c8a8d7;text-shadow:0 0 12px #b58bcf77}.skyfall-2{color:#d5b9a2}.skyfall-3{color:#a9bd83}.skyfall-4{color:#e0c9d7}
 @keyframes skyfall-drift{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}8%{opacity:.58}50%{opacity:.42}92%{opacity:.5}100%{transform:translate3d(var(--drift),110vh,0) rotate(260deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.skyfall-particle{animation:none;display:none}.sabbat-birthday-row{transition:none}}
+
+.sabbat-art-halo{r:34}
+.sabbat-art-ring{r:30;stroke-width:.8;stroke-dasharray:2 2}
+.sabbat-art-vine,.sabbat-art-leaves{fill:none;stroke:var(--season-accent);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.88}
+.sabbat-art-leaves{fill:color-mix(in srgb,var(--season-glow) 40%,var(--season-panel));stroke-width:.8}
+.sabbat-art-berry{fill:var(--season-accent);stroke:var(--season-text);stroke-width:.4}
+.wheel-flower-sprig path{fill:none;stroke:var(--season-accent);stroke-width:.8;stroke-linecap:round;opacity:.8}
+.wheel-blossom ellipse{stroke-width:.9}
+.wheel-leaf path:first-child{opacity:1}
