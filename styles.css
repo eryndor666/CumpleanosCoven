@@ -34,7 +34,7 @@ body:before{background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(
 .season-glyph,.season-meta span:first-child,.moon-row b,.circle-seal,.wheel-caption,.wheel-symbol,.wheel-moon,.wheel-zodiac,.wheel-star{color:var(--season-accent);fill:var(--season-accent)}
 .wheel-frame{filter:drop-shadow(0 0 25px color-mix(in srgb,var(--season-glow) 20%,transparent))}
 .wheel-outer{fill:none;stroke:var(--season-accent);stroke-width:2;opacity:.8}
-.wheel-sector{fill:color-mix(in srgb,var(--season-panel) 72%,var(--season-glow));stroke:color-mix(in srgb,var(--season-accent) 70%,transparent);stroke-width:1.2;opacity:.86;transition:fill .35s,opacity .35s}
+.wheel-sector{stroke:color-mix(in srgb,var(--season-accent) 70%,transparent);stroke-width:1.2;opacity:.86;transition:fill .35s,opacity .35s}
 .wheel-sector-line{fill:none;stroke:var(--season-accent);stroke-width:1;opacity:.4}
 .wheel-sabbat-hit{cursor:pointer;outline:none}
 .wheel-sabbat-hit:hover .wheel-sector,.wheel-sabbat-hit:focus .wheel-sector,.wheel-sabbat-hit.is-active .wheel-sector{fill:var(--season-glow);opacity:1;filter:url(#wheelGlow)}
