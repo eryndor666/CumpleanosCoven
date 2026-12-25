@@ -41,7 +41,7 @@ function sabbatIllustration(index,x,y){
  '<path d="M0 -17 C-18 -17 -19 7 0 17 C19 7 18 -17 0 -17Z M0 -14 V14 M-2 -3 Q-13 -15 -17 -7 M2 2 Q13 -10 17 -2"/><path d="M0 -17 Q-3 -25 -10 -27"/>',
  '<path d="M-17 0 Q-4 -20 15 -12 Q2 -4 -17 0Z M-17 0 L17 0 M-7 0 L-2 12 L4 0 M-2 12 L-7 18 M-2 12 L5 17"/><path d="M12 -19 A12 12 0 1 0 22 -2 A10 10 0 0 1 12 -19Z"/>'
  ];
- return '<g class="sabbat-art" transform="translate('+x+' '+y+')"><circle class="sabbat-art-halo" r="25"/><circle class="sabbat-art-ring" r="21"/><g class="sabbat-art-drawing">'+motifs[index]+'</g><path class="sabbat-art-star" d="M0 -29 L2 -24 L7 -22 L2 -20 L0 -15 L-2 -20 L-7 -22 L-2 -24Z"/></g>';
+ return '<g class="sabbat-art" transform="translate('+x+' '+y+')"><circle class="sabbat-art-halo" r="34"/><circle class="sabbat-art-ring" r="30"/><path class="sabbat-art-vine" d="M-27 19 Q-39 0 -25 -22 M27 19 Q39 0 25 -22 M-28 8 Q-37 3 -38 -7 M28 8 Q37 3 38 -7"/><path class="sabbat-art-leaves" d="M-27 8 Q-40 -1 -38 -10 Q-27 -7 -27 8 M27 8 Q40 -1 38 -10 Q27 -7 27 8 M-24 -9 Q-32 -20 -26 -27 Q-18 -20 -24 -9 M24 -9 Q32 -20 26 -27 Q18 -20 24 -9"/><g class="sabbat-art-drawing">'+motifs[index]+'</g><circle class="sabbat-art-berry" cx="-31" cy="16" r="2.2"/><circle class="sabbat-art-berry" cx="31" cy="16" r="2.2"/><path class="sabbat-art-star" d="M0 -37 L2 -32 L7 -30 L2 -28 L0 -23 L-2 -28 L-7 -30 L-2 -32Z"/></g>';
 }
 function renderWheel(){
  const svg=$('#yearWheel'),cx=320,cy=320;let out='<defs>';
@@ -66,8 +66,8 @@ function renderWheel(){
  for(let i=0;i<8;i++){const p=polar(cx,cy,291,i*45+22.5);out+='<text class="wheel-moon" x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle">'+moons[i]+'</text>'}
  [186,181,151,145,137,102].forEach((r,j)=>{out+='<circle class="wheel-filigree-ring ring-'+j+'" cx="320" cy="320" r="'+r+'"/>'});
  for(let i=0;i<64;i++){const ang=i*5.625,p=polar(cx,cy,i%4===0?282:285,ang),q=polar(cx,cy,i%4===0?289:287,ang);out+='<path class="wheel-tick" d="M'+p[0]+' '+p[1]+' L'+q[0]+' '+q[1]+'"/>'}
- for(let i=0;i<40;i++){const ang=i*9,p=polar(cx,cy,143,ang);out+='<g class="wheel-leaf" transform="translate('+p[0]+' '+p[1]+') rotate('+ang+')"><path d="M0 0 C-8 -5 -9 -15 0 -20 C9 -15 8 -5 0 0Z"/><path d="M0 0 L0 -17"/></g>'}
- for(let i=0;i<8;i++){const ang=i*45,p=polar(cx,cy,143,ang);out+='<g class="wheel-blossom" transform="translate('+p[0]+' '+p[1]+')"><ellipse rx="3.5" ry="8"/><ellipse rx="3.5" ry="8" transform="rotate(45)"/><ellipse rx="3.5" ry="8" transform="rotate(90)"/><ellipse rx="3.5" ry="8" transform="rotate(135)"/><circle r="3.2"/></g>'}
+ for(let i=0;i<56;i++){const ang=i*(360/56),p=polar(cx,cy,143,ang);out+='<g class="wheel-leaf" transform="translate('+p[0]+' '+p[1]+') rotate('+ang+')"><path d="M0 0 C-8 -5 -9 -15 0 -20 C9 -15 8 -5 0 0Z"/><path d="M0 0 L0 -17"/></g>'}
+ for(let i=0;i<8;i++){const ang=i*45,p=polar(cx,cy,143,ang);out+='<g class="wheel-blossom" transform="translate('+p[0]+' '+p[1]+')">'+[0,22.5,45,67.5,90,112.5,135,157.5].map(r=>'<ellipse rx="3.2" ry="8" transform="rotate('+r+')"/>').join('')+'<circle r="3.2"/></g><g class="wheel-flower-sprig" transform="translate('+p[0]+' '+p[1]+') rotate('+ang+')"><path d="M-13 8 Q-24 0 -22 -12 M13 8 Q24 0 22 -12"/><path d="M-18 0 Q-29 -8 -30 -15 Q-19 -13 -18 0 M18 0 Q29 -8 30 -15 Q19 -13 18 0"/></g>'}
  [['WINTER',0],['SPRING',90],['SUMMER',180],['AUTUMN',270]].forEach(([name,angle])=>{const p=polar(cx,cy,87,angle);out+='<text class="wheel-inner-season" x="'+p[0]+'" y="'+(p[1]+3)+'" text-anchor="middle">'+name+'</text>'});
  out+='<circle class="wheel-core" cx="320" cy="320" r="69"/><circle class="wheel-core-inner" cx="320" cy="320" r="61"/><path class="wheel-compass" d="M320 244 L338 302 L396 320 L338 338 L320 396 L302 338 L244 320 L302 302 Z"/><path class="wheel-compass-small" d="M320 263 L331 309 L377 320 L331 331 L320 377 L309 331 L263 320 L309 309 Z"/><circle class="wheel-center-disc" cx="320" cy="320" r="43"/>';
  svg.innerHTML=out;
