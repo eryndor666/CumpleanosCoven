@@ -185,3 +185,53 @@ body:before{background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(
 .discover-wheel-btn:hover{color:var(--season-text);border-color:var(--season-accent)}
 .discover-wheel-btn:focus-visible{outline:1px solid var(--gold);outline-offset:6px}
 @media(max-width:650px){.wheel-frame{width:100%;max-width:100%;margin:0 auto;transform:none}.wheel-sabbat{font-size:14px}.wheel-date-label{font-size:8px}.wheel-zodiac{font-size:22px}.wheel-inner-season{font-size:6.5px}}
+
+/* Clear, accessible Sabbat birthday window */
+.sabbat-birthday-modal{z-index:24}
+.sabbat-birthday-dialog{position:relative;z-index:1;width:min(92vw,560px);max-height:min(82vh,760px);overflow:auto;padding:clamp(26px,5vw,46px);border:1px solid #c5a66b88;outline:1px solid #c5a66b28;outline-offset:5px;background:radial-gradient(ellipse at 50% 0%,#493252 0,#241a2d 52%,#17121f 100%);box-shadow:0 30px 100px #050308d9;color:var(--ivory);text-align:center;scrollbar-color:#80618d #1a1420}
+.sabbat-window-ornament{font:30px var(--serif);color:var(--gold);letter-spacing:.4em;margin-bottom:12px}
+.sabbat-birthday-dialog h2{font:clamp(30px,5vw,42px)/1.1 var(--display);font-weight:400;margin:5px 0 10px}
+.sabbat-window-intro{max-width:390px;margin:0 auto 22px;color:#cbbdce;font:italic 17px/1.5 var(--serif)}
+.sabbat-birthday-list{display:grid;gap:9px;text-align:left}
+.sabbat-birthday-row{display:grid;grid-template-columns:42px 1fr 24px;align-items:center;gap:13px;width:100%;padding:12px 15px;border:1px solid #c5a66b3d;background:linear-gradient(110deg,#38263fdd,#211a2bdd);color:var(--ivory);text-align:left;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.sabbat-birthday-row:hover,.sabbat-birthday-row:focus-visible{transform:translateX(3px);border-color:var(--gold);background:#48334f}
+.sabbat-person-seal{display:grid;place-items:center;width:38px;height:38px;border:1px solid #c5a66b77;border-radius:50%;color:var(--gold);font:22px var(--serif)}
+.sabbat-person-copy{display:grid;gap:2px;min-width:0}
+.sabbat-person-copy b{font:22px/1.15 var(--serif);font-weight:500;overflow-wrap:anywhere}
+.sabbat-person-copy small{font:10px var(--sans);letter-spacing:.12em;color:#c8b6cf}
+.sabbat-person-arrow{color:var(--gold);font-size:18px}
+.sabbat-empty-state{padding:28px 10px;color:#cbbdce;border:1px dashed #c5a66b55}
+.sabbat-empty-state span{font:32px var(--serif);color:var(--gold)}
+.sabbat-window-foot{margin-top:24px;color:var(--gold);font:italic 14px var(--serif);letter-spacing:.08em}
+/* Fine-line festival illustrations and richer engraved wheel details */
+.sabbat-art{pointer-events:none}
+.sabbat-art-halo{fill:color-mix(in srgb,var(--season-panel) 72%,transparent);stroke:var(--season-accent);stroke-width:.75;opacity:.94}
+.sabbat-art-ring{fill:none;stroke:var(--season-accent);stroke-width:.6;stroke-dasharray:1.4 2.5;opacity:.7}
+.sabbat-art-drawing{fill:none;stroke:var(--season-text);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2px var(--season-glow))}
+.sabbat-art-star{fill:var(--season-accent);stroke:var(--season-text);stroke-width:.45}
+.wheel-sabbat{font-size:13px;letter-spacing:.15em;paint-order:stroke;stroke:#17121f99;stroke-width:2px;stroke-linejoin:round}
+.wheel-date-label{font-size:8px;letter-spacing:.18em;paint-order:stroke;stroke:#17121f88;stroke-width:1.5px}
+.wheel-leaf path:first-child{fill:color-mix(in srgb,var(--season-glow) 25%,var(--season-panel));stroke:var(--season-accent);stroke-width:.8}
+.wheel-blossom ellipse{fill:var(--season-panel);stroke:var(--season-accent);stroke-width:1}
+.wheel-filigree-ring{stroke-dasharray:1 2;opacity:.7}
+.wheel-compass{stroke-width:1.8}
+.wheel-core{filter:drop-shadow(0 0 8px var(--season-glow))}
+.wheel-frame{max-width:min(78vw,1180px)}
+.wheel-layout{grid-template-columns:minmax(0,1.4fr) minmax(260px,.6fr);gap:clamp(24px,4vw,60px)}
+@media(max-width:850px){.wheel-layout{grid-template-columns:1fr}.wheel-frame{max-width:min(94vw,760px)}}
+@media(max-width:560px){.sabbat-birthday-dialog{padding:28px 18px}.sabbat-birthday-row{grid-template-columns:36px 1fr 20px;padding:10px}.sabbat-person-seal{width:32px;height:32px}.sabbat-person-copy b{font-size:20px}}
+/* A moving night-sky canopy: petals, leaves, moon sparks and stardust descend from the masthead */
+.skyfall-layer{position:fixed;inset:82px 0 0;z-index:3;overflow:hidden;pointer-events:none;contain:strict;mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%)}
+.skyfall-particle{position:absolute;top:-34px;display:block;color:#c5a66b;opacity:0;text-shadow:0 0 12px #c5a66b55;animation:skyfall-drift linear infinite;will-change:transform,opacity}
+.skyfall-1{color:#c8a8d7;text-shadow:0 0 12px #b58bcf77}.skyfall-2{color:#d5b9a2}.skyfall-3{color:#a9bd83}.skyfall-4{color:#e0c9d7}
+@keyframes skyfall-drift{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}8%{opacity:.58}50%{opacity:.42}92%{opacity:.5}100%{transform:translate3d(var(--drift),110vh,0) rotate(260deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.skyfall-particle{animation:none;display:none}.sabbat-birthday-row{transition:none}}
+
+.sabbat-art-halo{r:34}
+.sabbat-art-ring{r:30;stroke-width:.8;stroke-dasharray:2 2}
+.sabbat-art-vine,.sabbat-art-leaves{fill:none;stroke:var(--season-accent);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.88}
+.sabbat-art-leaves{fill:color-mix(in srgb,var(--season-glow) 40%,var(--season-panel));stroke-width:.8}
+.sabbat-art-berry{fill:var(--season-accent);stroke:var(--season-text);stroke-width:.4}
+.wheel-flower-sprig path{fill:none;stroke:var(--season-accent);stroke-width:.8;stroke-linecap:round;opacity:.8}
+.wheel-blossom ellipse{stroke-width:.9}
+.wheel-leaf path:first-child{opacity:1}
