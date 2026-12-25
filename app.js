@@ -81,9 +81,10 @@ function renderWheel(){
  const wheelPeople=(state.admin?[...state.all]:publicRecords()).filter(p=>p&&Number(p.month)>=1&&Number(p.month)<=12&&Number(p.day)>=1&&Number(p.day)<=31).sort(sortBirthdays);
  const laneLast=Array(4).fill(null);
  wheelPeople.forEach((person,index)=>{
-  const date=new Date(2001,Number(person.month)-1,Number(person.day));
-  const dayOfYear=Math.floor((date-new Date(2001,0,1))/86400000);
-  const baseAngle=dayOfYear/365*360;
+  const date=new Date(2000,Number(person.month)-1,Number(person.day));
+  if(date.getMonth()!==Number(person.month)-1||date.getDate()!==Number(person.day))return;
+  const dayOfYear=Math.floor((date-new Date(2000,0,1))/86400000);
+  const baseAngle=dayOfYear/366*360;
   let lane=laneLast.findIndex(last=>last===null||Math.min(Math.abs(baseAngle-last),360-Math.abs(baseAngle-last))>1.65);
   const overflow=lane<0;
   if(overflow)lane=index%laneLast.length;
