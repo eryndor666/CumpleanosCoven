@@ -43,7 +43,7 @@ function renderWheel(){
   <text class="wheel-date-label" x="${dx}" y="${dy+3}" text-anchor="middle">${s.date.toUpperCase()}</text>
   <text class="wheel-season-label" x="${sx}" y="${sy+3}" text-anchor="middle">${s.season.toUpperCase()}</text>
   </g>
-  <g class="sabbat-wand-hit" data-wand-sabbat="${s.name}" role="button" tabindex="0" aria-label="Ver cumpleaños de ${s.name}" transform="translate(${wx[0]} ${wy[1]}) rotate(${mid+45})">
+  <g class="sabbat-wand-hit" data-wand-sabbat="${s.name}" role="button" tabindex="0" aria-label="Ver cumpleaños de ${s.name}" transform="translate(${wx} ${wy}) rotate(${mid+45})">
     <circle class="wand-aura" r="23"/><path class="wand-shaft" d="M-10 12 L10 -12"/><path class="wand-handle" d="M-10 12 L-6 8"/><path class="wand-spark" d="M0 -23 L2 -17 L8 -15 L2 -13 L0 -7 L-2 -13 L-8 -15 L-2 -17 Z M17 1 L18 5 L22 6 L18 8 L17 12 L15 8 L11 6 L15 5 Z M-17 -7 L-16 -3 L-12 -2 L-16 0 L-17 4 L-19 0 L-23 -2 L-19 -3 Z"/>
   </g>`;
  }
