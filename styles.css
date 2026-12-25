@@ -250,3 +250,13 @@ body:before{background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(
 .wheel-birthday-marker:hover .wheel-birthday-wand,.wheel-birthday-marker:focus-visible .wheel-birthday-wand{stroke:#211827;stroke-width:1.6}
 .wheel-birthday-marker:focus-visible .wheel-birthday-hit{stroke:var(--season-accent);stroke-width:1.2}
 @media(max-width:650px){.wheel-birthday-hit{r:10}.wheel-birthday-orbit{stroke-width:1.8}}
+
+/* Natural seasonal video atmosphere behind the annual wheel */
+.wheel-section{position:relative;isolation:isolate;overflow:hidden;background:var(--season-bg)}
+.season-video,.season-video-shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.season-video{z-index:-2;object-fit:cover;object-position:center 45%;opacity:.27;filter:saturate(.82) contrast(1.06);transition:opacity .45s ease}
+.season-video.is-changing{opacity:0}
+.season-video-shade{z-index:-1;background:linear-gradient(180deg,color-mix(in srgb,var(--season-bg) 75%,transparent),color-mix(in srgb,var(--season-panel) 74%,transparent) 48%,color-mix(in srgb,var(--season-bg) 86%,transparent)),radial-gradient(ellipse at center,transparent 10%,var(--season-bg) 105%)}
+.wheel-section>.section-heading,.wheel-section>.wheel-layout,.wheel-section>.sabbat-strip,.wheel-section>.cycle-reset{position:relative;z-index:1}
+@media(max-width:650px){.season-video{opacity:.2;object-position:center center}}
+@media(prefers-reduced-motion:reduce){.season-video{display:none}}
