@@ -55,7 +55,7 @@
           <div class="wheel-frame">
             <div class="wheel-halo"></div>
             <svg id="yearWheel" viewBox="0 0 640 640" role="img" aria-label="Rueda del año con ocho festividades, signos zodiacales y fases lunares"></svg>
-            <div class="wheel-caption"><span>✧</span><b>ANNUS<br>ARcanus</b><small>EL ETERNO RETORNO</small></div>
+            <div class="wheel-caption"><span id="wheelCoreGlyph">☽</span><b id="wheelCoreTitle">ANNUS<br>ARCANUS</b><small id="wheelCoreSub">EL ETERNO RETORNO</small></div>
           </div>
           <aside class="season-panel">
             <p class="eyebrow">El umbral presente</p>
@@ -67,7 +67,7 @@
             <div id="eclipseNotice" class="eclipse-notice" hidden>☽ Próximo eclipse: <span></span></div>
           </aside>
         </div>
-        <div class="sabbat-strip" id="sabbatStrip" aria-label="Festividades de la rueda del año"></div>
+        <div class="wheel-birthdays-wrap"><div class="wheel-birthdays-heading"><p class="eyebrow">Constelación de nacimientos</p><h3>Quienes florecen <em>bajo esta rueda</em></h3><p>Selecciona un nombre para descubrir su signo, estación y fase lunar de cumpleaños.</p></div><div id="wheelBirthdays" class="wheel-birthdays"></div></div><div class="sabbat-strip" id="sabbatStrip" aria-label="Festividades de la rueda del año"></div><button id="currentCycleBtn" class="cycle-reset" type="button">✧ Volver al ciclo actual</button>
       </section>
 
       <section id="cumpleanos" class="birthday-section">
@@ -117,7 +117,7 @@
       <h2 id="cardName">Nombre</h2>
       <div class="card-date" id="cardDate">00 · Mes</div>
       <div class="card-divider">✧ ☽ ✧</div>
-      <p class="card-zodiac" id="cardZodiac">Signo zodiacal</p>
+      <p class="card-zodiac" id="cardZodiac">Signo zodiacal</p><p class="card-moon" id="cardMoon">Fase lunar</p><p class="card-season" id="cardSeason">Estación</p>
       <p class="card-wish">Que la vida te encuentre floreciendo.</p>
       <div class="card-footer">CUMPLEAÑOS COVEN · BOGOTÁ</div>
     </article>
