@@ -146,3 +146,6 @@ body:before{background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(
 @media(max-width:850px){.wheel-frame{width:min(98vw,1100px)}.birthday-card{aspect-ratio:auto;min-height:0;grid-template-columns:1fr;width:min(92vw,620px);gap:10px;padding:30px 22px}.birthday-card-art{border-right:0;border-bottom:1px solid color-mix(in srgb,var(--season-accent) 35%,transparent);min-height:0;padding:5px 10px 20px}.card-wreath{font-size:42px;margin:0 0 10px}.card-photo{width:110px;height:110px}.birthday-card-copy{padding:8px 4px 12px}}
 @media(max-width:650px){.wheel-section{padding-left:8px;padding-right:8px}.wheel-frame{width:100vw;max-width:100vw;margin-left:50%;transform:translateX(-50%)}.wheel-sabbat{font-size:16px}.wheel-date-label{font-size:9px}.wheel-season-label{font-size:8px}.wheel-zodiac{font-size:23px}.sabbat-birthday-list{grid-template-columns:1fr}.sabbat-birthday-head h3{font-size:26px}.sabbat-birthday-panel{width:96vw;padding:18px 12px}}
 @media(max-width:380px){.wheel-sabbat{font-size:14px}.wheel-date-label{font-size:8px}.wheel-season-label{font-size:7px}}
+
+.wheel-inner-season{font:8px var(--sans);letter-spacing:.12em;fill:var(--season-accent);opacity:.9}
+.wheel-inner-star{fill:none;stroke:var(--season-accent);stroke-width:1;opacity:.45}
