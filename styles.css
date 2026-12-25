@@ -239,3 +239,14 @@ body:before{background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(
 /* Twelve-month calendar ring */
 .wheel-month-divider{stroke:var(--season-accent);stroke-width:1;opacity:.42;fill:none}
 .wheel-month-label{font:700 10px system-ui,sans-serif;letter-spacing:.08em;fill:var(--season-text);opacity:.92;pointer-events:none}
+
+
+/* Birthday markers: every registered person has an individual, keyboard-accessible place on the outer wheel. */
+.wheel-birthday-marker{cursor:pointer;outline:none}
+.wheel-birthday-hit{fill:transparent;stroke:transparent;stroke-width:1}
+.wheel-birthday-orbit{fill:#211827;stroke:var(--season-accent);stroke-width:1.5;filter:drop-shadow(0 0 3px var(--season-glow))}
+.wheel-birthday-wand{fill:none;stroke:#fff0b8;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.wheel-birthday-marker:hover .wheel-birthday-orbit,.wheel-birthday-marker:focus-visible .wheel-birthday-orbit{fill:var(--season-accent);stroke:#fff4d9;stroke-width:2.2}
+.wheel-birthday-marker:hover .wheel-birthday-wand,.wheel-birthday-marker:focus-visible .wheel-birthday-wand{stroke:#211827;stroke-width:1.6}
+.wheel-birthday-marker:focus-visible .wheel-birthday-hit{stroke:var(--season-accent);stroke-width:1.2}
+@media(max-width:650px){.wheel-birthday-hit{r:10}.wheel-birthday-orbit{stroke-width:1.8}}
