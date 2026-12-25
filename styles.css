@@ -149,3 +149,5 @@ body:before{background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(
 .wheel-birthday-name:hover text,.wheel-birthday-name:focus text{fill:var(--season-bg);font-weight:700}
 .wheel-no-birthdays{fill:var(--season-accent);font:6px var(--sans);letter-spacing:.1em}
 .sabbat-wand-hit.is-open .wand-aura{opacity:.65;r:29}
+
+.wheel-sabbat-open{font-size:10px;letter-spacing:.12em}
