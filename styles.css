@@ -117,19 +117,6 @@ body:before{background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(
 .wand-handle{stroke:var(--season-accent);stroke-width:2;stroke-linecap:round}
 .wand-spark{fill:var(--season-accent);stroke:var(--season-text);stroke-width:.45;filter:drop-shadow(0 0 3px var(--season-glow))}
 .sabbat-wand-hit:hover .wand-aura,.sabbat-wand-hit:focus .wand-aura{opacity:.5;r:27}
-.sabbat-birthday-panel{width:min(94vw,1040px);margin:36px auto 10px;padding:24px clamp(16px,3vw,36px);border:1px solid color-mix(in srgb,var(--season-accent) 55%,transparent);background:linear-gradient(145deg,var(--season-panel),var(--season-bg));box-shadow:0 22px 60px #0005}
-.sabbat-birthday-head{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid color-mix(in srgb,var(--season-accent) 25%,transparent);padding-bottom:15px;margin-bottom:12px}
-.sabbat-birthday-head h3{font:32px var(--display);font-weight:400;margin:0}
-.sabbat-birthday-head button{background:none;border:0;color:var(--season-accent);font-size:30px;cursor:pointer}
-.sabbat-birthday-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.sabbat-person{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 15px;background:color-mix(in srgb,var(--season-glow) 12%,transparent);border:1px solid color-mix(in srgb,var(--season-accent) 25%,transparent);color:var(--season-text);cursor:pointer;min-width:0}
-.sabbat-person:hover,.sabbat-person:focus-visible{border-color:var(--season-accent);background:color-mix(in srgb,var(--season-glow) 25%,transparent)}
-.person-wand{font-size:23px;color:var(--season-accent)}
-.sabbat-person>span:nth-child(2){display:grid;gap:4px;min-width:0}
-.sabbat-person b{font:20px var(--serif);font-weight:400;overflow-wrap:anywhere}
-.sabbat-person small{font:10px var(--sans);letter-spacing:.08em;color:var(--season-accent)}
-.person-arrow{margin-left:auto;color:var(--season-accent)}
-.sabbat-empty{grid-column:1/-1;text-align:center;color:var(--muted);font:italic 17px var(--serif);padding:20px}
 .wheel-birthdays-wrap{display:none!important}
 .sabbat-strip{max-width:1280px}
 .birthday-card{width:min(94vw,1120px);max-width:1120px;min-height:560px;aspect-ratio:2/1;padding:32px;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:30px;overflow:auto}
@@ -144,8 +131,21 @@ body:before{background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(
 .card-zodiac,.card-moon,.card-season{margin:5px 0;font-size:clamp(13px,1.5vw,18px)}
 .card-wish{font-size:clamp(16px,1.8vw,22px);margin:16px 0}
 @media(max-width:850px){.wheel-frame{width:min(98vw,1100px)}.birthday-card{aspect-ratio:auto;min-height:0;grid-template-columns:1fr;width:min(92vw,620px);gap:10px;padding:30px 22px}.birthday-card-art{border-right:0;border-bottom:1px solid color-mix(in srgb,var(--season-accent) 35%,transparent);min-height:0;padding:5px 10px 20px}.card-wreath{font-size:42px;margin:0 0 10px}.card-photo{width:110px;height:110px}.birthday-card-copy{padding:8px 4px 12px}}
-@media(max-width:650px){.wheel-section{padding-left:8px;padding-right:8px}.wheel-frame{width:100vw;max-width:100vw;margin-left:50%;transform:translateX(-50%)}.wheel-sabbat{font-size:16px}.wheel-date-label{font-size:9px}.wheel-season-label{font-size:8px}.wheel-zodiac{font-size:23px}.sabbat-birthday-list{grid-template-columns:1fr}.sabbat-birthday-head h3{font-size:26px}.sabbat-birthday-panel{width:96vw;padding:18px 12px}}
+@media(max-width:650px){.wheel-section{padding-left:8px;padding-right:8px}.wheel-frame{width:100vw;max-width:100vw;margin-left:50%;transform:translateX(-50%)}.wheel-sabbat{font-size:16px}.wheel-date-label{font-size:9px}.wheel-season-label{font-size:8px}.wheel-zodiac{font-size:23px}}
 @media(max-width:380px){.wheel-sabbat{font-size:14px}.wheel-date-label{font-size:8px}.wheel-season-label{font-size:7px}}
 
 .wheel-inner-season{font:8px var(--sans);letter-spacing:.12em;fill:var(--season-accent);opacity:.9}
 .wheel-inner-star{fill:none;stroke:var(--season-accent);stroke-width:1;opacity:.45}
+
+.discover-wheel-btn{font-family:inherit;cursor:pointer;border:0;border-bottom:1px solid var(--line);background:transparent}
+.discover-wheel-btn:focus-visible{outline:1px solid var(--gold);outline-offset:6px}
+.wheel-awakened{animation:wheelAwaken 1.1s ease-out}
+@keyframes wheelAwaken{0%{filter:drop-shadow(0 0 0 transparent)}35%{filter:drop-shadow(0 0 28px var(--season-glow))}100%{filter:drop-shadow(0 0 0 transparent)}}
+.wheel-inline-birthdays{pointer-events:none}
+.wheel-birthday-name{cursor:pointer;pointer-events:all;outline:none}
+.wheel-birthday-name rect{fill:var(--season-panel);stroke:var(--season-accent);stroke-width:.6;opacity:.96}
+.wheel-birthday-name text{fill:var(--season-text);font:6.7px var(--sans);letter-spacing:.025em;pointer-events:none}
+.wheel-birthday-name:hover rect,.wheel-birthday-name:focus rect{fill:var(--season-accent);stroke:var(--season-text);stroke-width:1.2}
+.wheel-birthday-name:hover text,.wheel-birthday-name:focus text{fill:var(--season-bg);font-weight:700}
+.wheel-no-birthdays{fill:var(--season-accent);font:6px var(--sans);letter-spacing:.1em}
+.sabbat-wand-hit.is-open .wand-aura{opacity:.65;r:29}
