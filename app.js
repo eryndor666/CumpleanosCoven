@@ -79,18 +79,21 @@ function renderWheel(){
  out+='<circle class="wheel-core" cx="320" cy="320" r="69"/><circle class="wheel-core-inner" cx="320" cy="320" r="61"/><path class="wheel-compass" d="M320 244 L338 302 L396 320 L338 338 L320 396 L302 338 L244 320 L302 302 Z"/><path class="wheel-compass-small" d="M320 263 L331 309 L377 320 L331 331 L320 377 L309 331 L263 320 L309 309 Z"/><circle class="wheel-center-disc" cx="320" cy="320" r="43"/>';
  // Cada cumpleaños ocupa un punto propio en el anillo exterior: el ángulo sigue el día del año y las pistas radiales separan fechas cercanas.
  const wheelPeople=(state.admin?[...state.all]:publicRecords()).filter(p=>p&&Number(p.month)>=1&&Number(p.month)<=12&&Number(p.day)>=1&&Number(p.day)<=31).sort(sortBirthdays);
- const laneLast=Array(10).fill(-999);
+ const laneLast=Array(4).fill(null);
  wheelPeople.forEach((person,index)=>{
   const date=new Date(2001,Number(person.month)-1,Number(person.day));
   const dayOfYear=Math.floor((date-new Date(2001,0,1))/86400000);
   const baseAngle=dayOfYear/365*360;
-  let lane=laneLast.findIndex(last=>Math.min(Math.abs(baseAngle-last),360-Math.abs(baseAngle-last))>2.35);
-  if(lane<0)lane=index%laneLast.length;
+  let lane=laneLast.findIndex(last=>last===null||Math.min(Math.abs(baseAngle-last),360-Math.abs(baseAngle-last))>1.65);
+  const overflow=lane<0;
+  if(overflow)lane=index%laneLast.length;
   laneLast[lane]=baseAngle;
-  const angle=baseAngle+(Math.floor(index/laneLast.length)%2===0?0.35:-0.35);
-  const point=polar(cx,cy,265+lane*2.15,angle);
+  const overflowShift=overflow?(Math.floor(index/laneLast.length)+1)*2.1*(index%2===0?1:-1):0;
+  const angle=baseAngle+overflowShift;
+  const point=polar(cx,cy,264+lane*5.4,angle);
   out+='<g class="wheel-birthday-marker" data-wheel-birthday="'+esc(person.id)+'" role="button" tabindex="0" aria-label="Abrir cumpleaños de '+esc(person.name)+' · '+fmt(person.day,person.month)+'" transform="translate('+point[0]+' '+point[1]+')"><title>'+esc(person.name)+' · '+fmt(person.day,person.month)+'</title><circle class="wheel-birthday-hit" r="8.5"/><circle class="wheel-birthday-orbit" r="5.2"/><path class="wheel-birthday-wand" d="M-2.8 2.8 L2.8 -2.8 M1.1 -3.4 L3.4 -1.1 M-3.4 1.1 L-1.1 3.4"/></g>';
  });
+ svg.setAttribute('aria-label','Rueda del año con ocho festividades, doce meses, signos zodiacales y '+wheelPeople.length+' cumpleaños representados.');
  svg.innerHTML=out;
  svg.querySelectorAll('[data-sabbat]').forEach(el=>{const choose=()=>selectSabbat(el.dataset.sabbat);el.addEventListener('click',choose);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}})});
  svg.querySelectorAll('[data-wand-sabbat]').forEach(el=>{const open=()=>toggleSabbatBirthdays(el.dataset.wandSabbat);el.addEventListener('click',e=>{e.stopPropagation();open()});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();open()}})});
