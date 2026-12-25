@@ -67,7 +67,7 @@
             <div id="eclipseNotice" class="eclipse-notice" hidden>☽ Próximo eclipse: <span></span></div>
           </aside>
         </div>
-        <div class="wheel-birthdays-wrap"><div class="wheel-birthdays-heading"><p class="eyebrow">Constelación de nacimientos</p><h3>Quienes florecen <em>bajo esta rueda</em></h3><p>Selecciona un nombre para descubrir su signo, estación y fase lunar de cumpleaños.</p></div><div id="wheelBirthdays" class="wheel-birthdays"></div></div><div class="sabbat-strip" id="sabbatStrip" aria-label="Festividades de la rueda del año"></div><button id="currentCycleBtn" class="cycle-reset" type="button">✧ Volver al ciclo actual</button>
+        <div class="sabbat-birthday-panel" id="sabbatBirthdayPanel" hidden aria-live="polite"><div class="sabbat-birthday-head"><div><p class="eyebrow">Nacimientos bajo este umbral</p><h3 id="sabbatBirthdayTitle">Cumpleaños</h3></div><button type="button" id="closeSabbatBirthdays" aria-label="Cerrar lista">×</button></div><div id="sabbatBirthdayList" class="sabbat-birthday-list"></div></div><div class="sabbat-strip" id="sabbatStrip" aria-label="Festividades de la rueda del año"></div><button id="currentCycleBtn" class="cycle-reset" type="button">✧ Volver al ciclo actual</button>
       </section>
 
       <section id="cumpleanos" class="birthday-section">
@@ -111,15 +111,8 @@
     <button class="modal-backdrop" data-close-modal aria-label="Cerrar"></button>
     <article class="birthday-card">
       <button class="modal-close" data-close-modal aria-label="Cerrar">×</button>
-      <div class="card-wreath" id="cardWreath">❀ ✧ ❀</div>
-      <img id="cardPhoto" class="card-photo" alt="Fotografía de cumpleaños" hidden>
-      <p class="eyebrow">Una vuelta más alrededor del sol</p>
-      <h2 id="cardName">Nombre</h2>
-      <div class="card-date" id="cardDate">00 · Mes</div>
-      <div class="card-divider">✧ ☽ ✧</div>
-      <p class="card-zodiac" id="cardZodiac">Signo zodiacal</p><p class="card-moon" id="cardMoon">Fase lunar</p><p class="card-season" id="cardSeason">Estación</p>
-      <p class="card-wish">Que la vida te encuentre floreciendo.</p>
-      <div class="card-footer">CUMPLEAÑOS COVEN · BOGOTÁ</div>
+      <div class="birthday-card-art"><div class="card-wreath" id="cardWreath">❀ ✧ ❀</div><img id="cardPhoto" class="card-photo" alt="Fotografía de cumpleaños" hidden><span class="card-art-caption">UNA VUELTA MÁS<br>ALREDEDOR DEL SOL</span></div>
+      <div class="birthday-card-copy"><p class="eyebrow">Hoy el círculo celebra</p><h2 id="cardName">Nombre</h2><div class="card-date" id="cardDate">00 · Mes</div><div class="card-divider">✧ ☽ ✧</div><p class="card-zodiac" id="cardZodiac">Signo zodiacal</p><p class="card-moon" id="cardMoon">Fase lunar</p><p class="card-season" id="cardSeason">Estación</p><p class="card-wish" id="cardWish">¡Feliz cumpleaños! Que la vida te encuentre floreciendo.</p><div class="card-footer">CUMPLEAÑOS COVEN · BOGOTÁ</div></div>
     </article>
   </div>
 
