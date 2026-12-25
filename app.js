@@ -56,7 +56,8 @@ function renderWheel(){
   out+='<path class="wheel-sector-ornament" d="'+arcPath(cx,cy,280,mid-22.5,mid+22.5)+'"/><path class="wheel-sector-ornament inner" d="'+arcPath(cx,cy,194,mid-22.5,mid+22.5)+'"/>';
   const p=polar(cx,cy,194,mid-22.5),q=polar(cx,cy,280,mid-22.5);
   out+='<path class="wheel-spoke" d="M'+p[0]+' '+p[1]+' L'+q[0]+' '+q[1]+'"/>';
-  out+='<text class="wheel-sabbat '+(open?'wheel-sabbat-open':'')+'" transform="translate('+t[0]+' '+t[1]+') rotate('+textAngle+')" text-anchor="middle">'+s.name.toUpperCase()+'</text>';\n  out+=sabbatIllustration(i,art[0],art[1]);
+  out+='<text class="wheel-sabbat '+(open?'wheel-sabbat-open':'')+'" transform="translate('+t[0]+' '+t[1]+') rotate('+textAngle+')" text-anchor="middle">'+s.name.toUpperCase()+'</text>';
+  out+=sabbatIllustration(i,art[0],art[1]);
   out+='<text class="wheel-date-label" x="'+d[0]+'" y="'+(d[1]+3)+'" text-anchor="middle">'+s.date.toUpperCase()+'</text></g>';
   out+='<g class="sabbat-wand-hit '+(open?'is-open':'')+'" data-wand-sabbat="'+s.name+'" role="button" tabindex="0" aria-label="Mostrar cumpleaños de '+s.name+'" transform="translate('+w[0]+' '+w[1]+') rotate('+(mid+45)+')"><circle class="wand-aura" r="22"/><path class="wand-shaft" d="M-10 12 L10 -12"/><path class="wand-handle" d="M-10 12 L-6 8"/><path class="wand-spark" d="M0 -23 L2 -17 L8 -15 L2 -13 L0 -7 L-2 -13 L-8 -15 L-2 -17 Z M17 1 L18 5 L22 6 L18 8 L17 12 L15 8 L11 6 L15 5 Z M-17 -7 L-16 -3 L-12 -2 L-16 0 L-17 4 L-19 0 L-23 -2 L-19 -3 Z"/></g>';
  }
